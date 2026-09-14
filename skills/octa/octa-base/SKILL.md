@@ -104,13 +104,33 @@ the decision depends on:
 
 These are content requirements, not required headings or a fixed order. Choose
 a structure proportional to the Issue and make the relationships among problem,
-outcome, scope, and completion easy to follow. Do not replace that account with
-an implementation-task, file, symbol, check, label, or lifecycle inventory.
+outcome, scope, and completion easy to follow. A non-trivial brief needs grouped
+sections; do not flatten it into one list. Do not replace the account with an
+implementation-task, file, symbol, check, label, or lifecycle inventory.
 Mention repository locations only when they clarify scope, and mention workflow
 state or lease status only when it prevents the proposed action.
 
-For a grooming proposal, distinguish recorded facts from proposed
-interpretations. Also surface a proposed Type, split, dependency, or placement
+For a non-trivial grooming proposal, visibly separate the following decision
+dimensions even when different headings better fit the Issue:
+
+- **Why the record must change** — identify the exact mismatch, omission, or
+  obsolete premise that prevents the current Issue from being executable and
+  explain its consequence.
+- **Established footing** — identify completed inputs and recorded decisions,
+  what each one settles, and what it leaves open. Distinguish repository facts
+  and prior decisions from new interpretations proposed during grooming.
+- **Proposed contract** — state the intended observable outcome first, then
+  group the material scope by the behavior or responsibility it establishes.
+  Connect consequential API or implementation constraints to their rationale;
+  do not present symbols and implementation tasks as an undifferentiated list.
+- **Readiness boundary** — connect each acceptance-critical behavior to the
+  observable scenario or evidence that will establish it. Name material
+  constraints, exclusions, unresolved decisions, unsupported assumptions, and
+  blockers. A command list supplements this account but cannot replace it.
+
+The proposal must let the user distinguish what is already settled, what this
+grooming would newly decide, how completion will be recognized, and what remains
+outside the Issue. Also surface a proposed Type, split, dependency, or placement
 when it changes how the Issue will be defined or executed. Ask whether the
 presented definition should be recorded and moved to Todo. When grooming is a
 prerequisite to an Issue the user already selected through `octa-start`, the
