@@ -8,36 +8,43 @@ pass it to every protected Issue mutation.
 ## Pre-commit human review
 
 1. Finish the implementation and run the relevant checks without committing.
-2. Present a concise, self-contained review brief that lets the user decide
-   whether the implementation satisfies the Issue and is safe to approve,
-   without reopening the Issue or reconstructing the change from the diff.
+2. Present a concise, self-contained review brief that enables the user to
+   inspect the implementation and then decide whether it satisfies the Issue
+   and is safe to approve. Re-read the Issue and the actual diff before writing
+   it; implementation-time recollection and a prior agent review are not
+   sufficient evidence.
 
-   Include the context and evidence that decision depends on:
+   A non-trivial brief must visibly separate:
 
-   - the Issue number and title as the review's starting point, plus its Project
-     or parent Issue when that context materially explains the scope;
-   - the original problem and intended behavior;
-   - the material change units, connecting what changed, why it was needed, and
-     how the implementation produces the intended behavior;
-   - the evidence for acceptance-critical behavior; and
-   - when material to the decision, consequential design choices, scope
-     boundaries, deviations, uncertainty, unverified critical behavior, and
-     residual risks.
+   - **Decision context** — the Issue number and title, the original problem,
+     and the acceptance-critical behavior. Add Project or parent context only
+     when it explains the scope.
+   - **Review map** — a small set of material review areas. For each area,
+     connect the behavior or invariant at stake to the implementation mechanism,
+     give the most useful code anchor, identify the evidence that exercises it,
+     and state the concrete failure mode, trade-off, or question the reviewer
+     should scrutinize. A code anchor may be a file plus symbol, test name, or
+     narrow line reference; do not make the reviewer hunt through a directory.
+   - **Decision boundary** — deviations from the Issue, intentionally deferred
+     scope, unverified acceptance-critical behavior, and residual risks. State
+     `None identified` only after accounting for each category; otherwise name
+     the consequence and what evidence is missing.
 
-   These are content requirements, not required headings or a fixed order.
-   Adapt the presentation to the change: a small change may need only a few
-   sentences, while a larger change may use short sections or grouped bullets.
-   Explain larger work in coherent change units that connect behavior,
-   rationale, and implementation rather than collapsing it into one summary.
+   The relationships above are required even when different headings better fit
+   the change. A small, low-risk change may express them in a few sentences. A
+   larger change needs grouped sections; do not flatten it into one bullet list
+   of behavioral claims.
 
-   Do not satisfy the brief with an inventory of files, symbols, checks, or
-   lifecycle events. Use code locations and verification details only where
-   they help explain behavior, evidence, or risk. Omit routine passing checks,
-   pass counts, workspace metadata, and other execution detail that does not
-   affect the decision. Re-read the Issue when necessary to recover its problem,
-   intended behavior, or acceptance context.
+   Evidence must be decision-specific. Explain which acceptance behavior each
+   cited test or check establishes and any important condition it does not
+   cover. Do not substitute a list of passing suites, a file inventory, or an
+   agent's conclusion that a risk review found no findings. The availability of
+   an independent reviewer is workflow metadata, not a product risk. Use code
+   locations and verification details only to make the review path inspectable;
+   omit pass counts, workspace metadata, lifecycle narration, and routine checks
+   that do not change the decision.
 
-   At this gate, ask only whether the implementation is approved. Approval
+   Finish with the specific implementation approval requested. Approval
    authorizes the established commit and integration workflow unless the user
    explicitly limits it.
 3. Move the Issue to In Review with `issue set --as "In Review"` and the lease,
