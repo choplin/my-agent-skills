@@ -16,11 +16,13 @@ between them.
 | `lang-reference-sql` | Structurally formatted, readable, explicit queries |
 | `lang-reference-typescript` | Coding style, project layout, tooling |
 
-None of these appear in the `/` menu. They apply from context while code in that
-language is being written or reviewed.
+None of these appear in the `/` menu. Load the matching reference once, before
+the first turn in an agent session that writes or reviews code in that language,
+and retain its guidance for later turns. Read it again only when the file
+changes, its contents are no longer available in context, or a different agent
+needs the reference.
 
 ## Installation
 
 Install these skills through the repository's `skills add` workflow documented
 in the root README.
-

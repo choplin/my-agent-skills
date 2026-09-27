@@ -1,14 +1,20 @@
 ---
 name: lang-reference-rust
 description: >-
-  Rust conventions for this codebase: ownership and error handling patterns,
-  unsafe code, testing, Cargo tooling, and workspace layout.
+  One-time session reference for Rust conventions: ownership and error handling,
+  unsafe code, testing, Cargo tooling, and workspace layout. Load before the
+  first relevant turn and reuse it for later turns.
 user-invocable: false
 metadata:
   description-role: documentation
 ---
 
 # Rust
+
+This is a session-scoped reference. After loading it once, retain and apply its
+guidance without rereading this file on later turns. Read it again only if the
+file changed, its contents are no longer available in context, or a different
+agent needs the reference.
 
 ## Crate boundaries
 
