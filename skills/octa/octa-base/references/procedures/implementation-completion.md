@@ -14,35 +14,63 @@ pass it to every protected Issue mutation.
    it; implementation-time recollection and a prior agent review are not
    sufficient evidence.
 
-   A non-trivial brief must visibly separate:
+   A non-trivial brief must build one traceable model in this order:
 
-   - **Decision context** — the Issue number and title, the original problem,
-     and the acceptance-critical behavior. Add Project or parent context only
-     when it explains the scope.
-   - **Review map** — a small set of material review areas. For each area,
-     connect the behavior or invariant at stake to the implementation mechanism,
-     give the most useful code anchor, identify the evidence that exercises it,
-     and state the concrete failure mode, trade-off, or question the reviewer
-     should scrutinize. A code anchor may be a file plus symbol, test name, or
-     narrow line reference; do not make the reviewer hunt through a directory.
-   - **Decision boundary** — deviations from the Issue, intentionally deferred
-     scope, unverified acceptance-critical behavior, and residual risks. State
-     `None identified` only after accounting for each category; otherwise name
-     the consequence and what evidence is missing.
+   1. **User-facing change** — identify the affected user or consumer and show
+      how they use the capability before and after the change. State the
+      observable difference with a concrete interaction, input/output example,
+      or scenario appropriate to the interface. For a compatibility-preserving
+      internal change, state explicitly that usage and observable behavior do
+      not change, then identify the user-relevant property that improves, such
+      as latency, reliability, or future extensibility. Do not begin with the
+      internal architecture.
+   2. **Decision context** — identify the Issue, the observed prior behavior or
+      limitation, the required outcome, and the acceptance-critical constraints.
+      Add Project or parent context only when it explains the scope.
+   3. **Change model** — express the causal argument as a compact numbered flow:
+      problem or constraint -> design decision -> resulting behavior. Assign a
+      short stable ID to each material decision or invariant. Prefer a table or
+      compact structured list to prose so the reviewer can see which conclusion
+      follows from which premise.
+   4. **Architecture and runtime flow** — draw the relevant components, ownership
+      boundaries, data or control flow, and important state transitions. Put the
+      actual code anchors on the nodes and annotate the edges with the change-
+      model IDs they realize. Use a small text or Mermaid diagram according to
+      the rendering environment; show runtime relationships, not a directory
+      tree. A diagram is required when understanding the change depends on the
+      interaction of three or more components, stages, owners, or states.
+   5. **Review matrix** — trace every user-facing scenario, acceptance-critical
+      behavior, and material change-model ID to its implementation anchor,
+      exercising evidence, and the concrete failure mode, trade-off, or question
+      to scrutinize. A code anchor may be a file plus symbol, test name, or narrow
+      line reference. Evidence names the exact behavior and important condition
+      it does not cover. Use a table when several entries share these fields.
+   6. **Decision boundary** — deviations from the Issue, intentionally deferred
+      scope, unverified acceptance-critical behavior, and residual risks. State
+      `None identified` only after accounting for each category; otherwise name
+      the consequence and what evidence is missing.
 
-   The relationships above are required even when different headings better fit
-   the change. A small, low-risk change may express them in a few sentences. A
-   larger change needs grouped sections; do not flatten it into one bullet list
-   of behavioral claims.
+   The same IDs must connect the user-facing scenario, causal argument,
+   architecture diagram, and review matrix. The reviewer should be able to start
+   from how the change is used and what the user observes, follow it through the
+   responsible runtime path to the exact implementation, and then inspect the
+   evidence and remaining risk without reconstructing those relationships from
+   prose. Do not present independent topical summaries, disconnected file
+   references, or a flat list of behavioral claims.
 
-   Evidence must be decision-specific. Explain which acceptance behavior each
-   cited test or check establishes and any important condition it does not
-   cover. Do not substitute a list of passing suites, a file inventory, or an
-   agent's conclusion that a risk review found no findings. The availability of
-   an independent reviewer is workflow metadata, not a product risk. Use code
-   locations and verification details only to make the review path inspectable;
-   omit pass counts, workspace metadata, lifecycle narration, and routine checks
-   that do not change the decision.
+   A small, low-risk change may collapse this structure into a compact table or
+   a few linked statements when no diagram would add information. Do not use the
+   small-change exception merely because the diff is short; base it on the
+   number of interacting concepts and review decisions.
+
+   Do not substitute a list of passing suites, a file inventory, benchmark
+   headline, or an agent's conclusion that a risk review found no findings. A
+   performance result must identify the exercised path, comparison, and relevant
+   measurement limitation. The availability of an independent reviewer is
+   workflow metadata, not a product risk. Use code locations and verification
+   details only to make the review path inspectable; omit pass counts, workspace
+   metadata, lifecycle narration, and routine checks that do not change the
+   decision.
 
    Finish with the specific implementation approval requested. Approval
    authorizes the established commit and integration workflow unless the user
