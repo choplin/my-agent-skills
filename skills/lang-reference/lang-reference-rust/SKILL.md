@@ -1,9 +1,9 @@
 ---
 name: lang-reference-rust
 description: >-
-  One-time session reference for Rust conventions: ownership and error handling,
-  unsafe code, testing, Cargo tooling, and workspace layout. Load before the
-  first relevant turn and reuse it for later turns.
+  One-time session reference for Rust conventions: data modeling, ownership and
+  error handling, unsafe code, testing, Cargo tooling, and workspace layout.
+  Load before the first relevant turn and reuse it for later turns.
 user-invocable: false
 metadata:
   description-role: documentation
@@ -52,6 +52,20 @@ agent needs the reference.
 - Do not hold a blocking lock guard across `.await`. Minimize other guards and
   mutable borrows that remain live across suspension points.
 - Avoid unbounded task, thread, channel, or buffer growth.
+
+## Data modeling
+
+- Make impossible states impossible (make illegal states unrepresentable). Model
+  alternatives as enum variants (sum types), keep data that must coexist in
+  structs or variant payloads (product types), and combine the two so each
+  variant contains exactly the data valid for that state.
+- Do not represent mutually exclusive states with a struct of Boolean flags or
+  several `Option` fields whose valid combinations require runtime checks.
+  Use `Option<T>` only when the presence or absence of one `T` is itself the
+  complete, independent state being modeled—not as a substitute for an enum
+  variant and its required payload.
+- Keep exhaustive matching intact so adding a state forces every affected
+  decision point to handle it.
 
 ## Tests
 

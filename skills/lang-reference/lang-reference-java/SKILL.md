@@ -1,9 +1,9 @@
 ---
 name: lang-reference-java
 description: >-
-  One-time session reference for Java conventions: coding style, project layout,
-  and tooling preferences. Load before the first relevant turn and reuse it for
-  later turns.
+  One-time session reference for Java conventions: data modeling, coding style,
+  project layout, and tooling preferences. Load before the first relevant turn
+  and reuse it for later turns.
 user-invocable: false
 metadata:
   description-role: documentation
@@ -23,3 +23,15 @@ agent needs the reference.
 - Use proper package structure: `com.company.project`
 - Prefer modern Java features (records, switch expressions, etc.)
 - Use `var` for local variable type inference when appropriate
+
+## Data modeling
+
+- Make impossible states impossible (make illegal states unrepresentable). Model
+  a closed set of alternatives with a sealed interface and one record per
+  permitted state; put exactly the data required by that state in its record
+  components.
+- Prefer exhaustive pattern `switch` over Boolean flags, nullable fields, or
+  several `Optional` fields whose valid combinations require runtime checks.
+  Use `Optional<T>` only when the presence or absence of one `T` is itself the
+  complete, independent state being modeled—not as a substitute for a sealed
+  variant and its required data.

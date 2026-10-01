@@ -9,12 +9,12 @@ between them.
 | Skill | Description |
 |-------|-------------|
 | `lang-reference-go` | Error handling patterns, project layout, tooling, idiom |
-| `lang-reference-java` | Coding style, project layout, tooling |
+| `lang-reference-java` | Data modeling, coding style, project layout, tooling |
 | `lang-reference-python` | Coding style, project layout, tooling |
-| `lang-reference-rust` | Ownership and error handling, unsafe code, testing, Cargo tooling, workspace layout |
-| `lang-reference-scala` | Coding style, project layout, tooling |
+| `lang-reference-rust` | Data modeling, ownership and error handling, unsafe code, testing, Cargo tooling, workspace layout |
+| `lang-reference-scala` | Data modeling, coding style, project layout, tooling |
 | `lang-reference-sql` | Structurally formatted, readable, explicit queries |
-| `lang-reference-typescript` | Coding style, project layout, tooling |
+| `lang-reference-typescript` | Data modeling, coding style, project layout, tooling |
 
 None of these appear in the `/` menu. Load the matching reference once, before
 the first turn in an agent session that writes or reviews code in that language,

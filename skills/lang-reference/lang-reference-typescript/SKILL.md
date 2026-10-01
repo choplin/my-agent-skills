@@ -1,9 +1,9 @@
 ---
 name: lang-reference-typescript
 description: >-
-  One-time session reference for TypeScript conventions: coding style, project
-  layout, and tooling preferences. Load before the first relevant turn and reuse
-  it for later turns.
+  One-time session reference for TypeScript conventions: data modeling, coding
+  style, project layout, and tooling preferences. Load before the first relevant
+  turn and reuse it for later turns.
 user-invocable: false
 metadata:
   description-role: documentation
@@ -29,3 +29,17 @@ agent needs the reference.
   where it belongs.
 - Prefer named exports over default exports
 - Follow conventional project structure: `src/`, `tests/`, `dist/`
+
+## Data modeling
+
+- Make impossible states impossible (make illegal states unrepresentable). Model
+  alternatives as discriminated unions (sum types), keep coexisting fields in
+  each member (product types), and give each member exactly the data valid for
+  its discriminant.
+- Do not model mutually exclusive states with Boolean flags or several optional
+  or nullable properties whose valid combinations require runtime checks. Make
+  a property optional only when its presence or absence is genuinely independent
+  of the object's variant—not as a substitute for a union member and its
+  required data.
+- Check discriminated unions exhaustively with a `never` branch so adding a
+  state exposes every decision point that must handle it.
