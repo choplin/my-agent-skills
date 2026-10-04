@@ -35,10 +35,10 @@ pass it to every protected Issue mutation.
    4. **Architecture and runtime flow** — draw the relevant components, ownership
       boundaries, data or control flow, and important state transitions. Put the
       actual code anchors on the nodes and annotate the edges with the change-
-      model IDs they realize. Use a small text or Mermaid diagram according to
-      the rendering environment; show runtime relationships, not a directory
-      tree. A diagram is required when understanding the change depends on the
-      interaction of three or more components, stages, owners, or states.
+      model IDs they realize. Use a small, readable text diagram that shows
+      runtime relationships, not a directory tree. A diagram is required when
+      understanding the change depends on the interaction of three or more
+      components, stages, owners, or states.
    5. **Review matrix** — trace every user-facing scenario, acceptance-critical
       behavior, and material change-model ID to its implementation anchor,
       exercising evidence, and the concrete failure mode, trade-off, or question
