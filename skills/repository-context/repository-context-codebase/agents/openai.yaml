@@ -1,4 +1,4 @@
 interface:
   display_name: "Repository Context Codebase"
-  short_description: "Maintain layered codebase developer documentation"
-  default_prompt: "Use $repository-context-codebase to maintain layered developer documentation: an architectural mental model, one-topic design documents, and separate decision history."
+  short_description: "Maintain codebase context and mutable design decisions"
+  default_prompt: "Use $repository-context-codebase to maintain developer documentation: comprehensive mental models in docs and mutable, one-question records of current decisions and rationale in docs/design."

@@ -96,8 +96,8 @@ this order:
 3. **No continuing value** — do not retain it merely because it was captured.
 
 Shared value includes user guidance and limitations, user-visible changes,
-established architecture, current design rules and rationale, agent-facing
-rules, and decision history. Do not promote an unverified conclusion into
+established architecture, current design decisions and rationale, and
+agent-facing rules. Do not promote an unverified conclusion into
 canonical repository documentation; leave it tentative until it can be
 resolved.
 

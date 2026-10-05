@@ -1,19 +1,18 @@
 ---
 name: repository-context-codebase
 description: >-
-  Creates, refreshes, or reviews repository-owned developer documentation that
-  gives developers a durable architectural mental model, gives each detailed
-  design topic one full canonical treatment, and keeps decision chronology
-  separate. Use when developers or coding agents need shared context for
-  understanding, implementing, verifying, or safely changing a repository.
+  Establishes, refreshes, or reviews repository-owned developer documentation:
+  comprehensive mental models in docs and mutable, one-question design-decision
+  records in docs/design. Use for any repository work when repository-local
+  instructions do not already define developer-documentation placement, and
+  whenever documentation architecture or design-document placement is at issue.
 ---
 
 # Maintain codebase developer documentation
 
-Create or maintain developer documentation that first gives readers a coherent
-mental model, then lets them reach the exact design contracts and decision
-history they need. Keep those layers distinct and give each settled claim one
-canonical home.
+Create or maintain developer documentation that gives readers a coherent mental
+model and preserves the rationale for current design decisions that need it.
+Keep those purposes distinct and give each settled claim one canonical home.
 
 Apply `repository-context-base`, then read
 [references/developer-documentation-model.md](references/developer-documentation-model.md)
@@ -21,12 +20,19 @@ in full. Repository-local rules and existing canonical documentation take
 precedence over the default shape here. If the base skill is unavailable, stop
 before changing or judging the canonical developer documentation.
 
+At the start of repository work, inspect repository-local instructions for an
+established developer-documentation policy. When none exists, apply this skill
+even if the immediate request is not phrased as a documentation task. Applying
+it does not require creating a document; it governs whether durable explanation
+is warranted and, if so, where it belongs.
+
 ## Establish the operation
 
 Infer the operation from the request:
 
-- **Create** — no canonical developer-documentation set exists; establish the
-  smallest useful entry path and its governing policy.
+- **Create** — no canonical developer-documentation set exists and the work
+  produces durable developer context worth sharing; establish the smallest
+  useful entry path and its governing policy.
 - **Refresh** — compare existing documents with the implementation and settled
   design direction, then correct drift without rewriting material that remains
   useful.
@@ -46,8 +52,9 @@ one the repository has already established.
 ## Inspect before authoring
 
 Read repository instructions and inventory the existing README, developer docs,
-architecture documents, ADRs, manifests, module boundaries, generated-code
-markers, entry points, configuration, and representative tests. Load an
+architecture documents, design-decision records, ADRs, manifests, module
+boundaries, generated-code markers, entry points, configuration, and
+representative tests. Load an
 installed `lang-reference-<language>` skill only when a material architectural
 claim depends on language semantics or language-specific repository conventions.
 
@@ -91,7 +98,7 @@ and symbols over line numbers, commit-pinned links, or exhaustive file lists.
 ## Author or review
 
 For **Create**, write the smallest documentation set that meets the
-comprehension criteria and makes the layers unambiguous. For **Refresh**, apply
+comprehension criteria and makes the purposes unambiguous. For **Refresh**, apply
 the reference's maintenance contract across the canonical documentation set.
 Follow the changed subject through related documents and leave the set as one
 coherent current state; an accurate addition alone is not a complete refresh.
@@ -126,5 +133,7 @@ Before completing a write:
 
 Report the canonical entry-point path, the operation performed, the principal
 placement decisions, evidence examined, and any material area that could not be
-verified. Do not claim the documentation covers the entire repository when the
-investigation was scoped.
+verified. When this skill was applied only because the repository lacked a
+documentation policy and no document was warranted, say so briefly. Do not
+claim the documentation covers the entire repository when the investigation was
+scoped.

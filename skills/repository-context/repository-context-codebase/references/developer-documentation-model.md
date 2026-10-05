@@ -1,9 +1,11 @@
 # Developer Documentation Model
 
 Developer documentation under `docs/` supports people changing the repository.
-Its top level is a compressed mental model; exact design contracts, their
-rationale, and decision history live in distinct layers. It is not product-user
-documentation, a file catalog, an issue tracker, or a collection of ADRs.
+Its main body builds a comprehensive mental model. `docs/design/` is narrower:
+it holds mutable records of current design decisions whose rationale is worth
+preserving, with one question per file. It is not product-user documentation, a
+file catalog, an issue tracker, an implementation journal, or an immutable ADR
+archive.
 
 ## Contents
 
@@ -31,14 +33,12 @@ condition hold:
    repository decisions support it as present behavior or accepted direction.
    A plausible inference or an agent-proposed design is not a shared fact.
 4. **Its layer needs it.** Apply the matching test:
-   - At the top level, reconstructing the claim from code would require joining
-     evidence across modules or guessing at ownership, intent, or relationships.
-   - In `design/`, the claim is part of the exact current contract, rationale,
-     rejected alternatives, or explanatory history for one design topic and is
-     needed to implement, verify, or judge that topic.
-   - In the decision log, the claim is one concise record of what was decided,
-     why, and when, and points to the current document that owns the resulting
-     rule. It does not explain how the decision is implemented.
+   - In the main body of `docs/`, reconstructing the claim from code would
+     require joining evidence across modules or guessing at ownership, intent,
+     or relationships.
+   - In `design/`, the claim answers one explicit design question and preserves
+     rationale needed to understand, protect, or reconsider the current answer.
+     A contract or implementation detail without such a decision does not qualify.
 
 Use the test at claim level. A useful section can still contain one line that
 does not earn its maintenance cost.
@@ -84,8 +84,8 @@ does not already reveal.
 - API details already owned by generated reference or source-level docs;
 - tentative hypotheses, unresolved discussion, and session narration;
 - open work, milestones, migration progress, and implementation gaps;
-- a chronological record of decisions or alternatives no longer binding; put
-  that sequence in the repository's decision log when it has continuing value;
+- a chronological record of decisions, discarded answers, or implementation
+  steps that no longer explain the current system;
 - low-level call graphs or diagrams whose upkeep follows code churn;
 - claims copied from stale docs without checking the implementation.
 
@@ -104,11 +104,10 @@ Attach current rationale to the choice it explains. For example:
 > entry points share the same use cases.
 
 The first half is a boundary; the second makes the boundary predictable. Keep
-the rationale only while that reason remains true and relevant. Keep the
-current rule and rationale in their canonical design document. When the order
-of decisions has continuing value, add a concise entry to the newest-first
-decision log and link back to that canonical document; do not make the log a
-second explanation of the current design or its implementation.
+the rationale only while that reason remains true and relevant. When preserving
+that rationale is necessary for future judgment, keep the current answer and
+rationale in one canonical design-decision document. Rewrite it when the answer
+or rationale changes; do not retain the superseded state in the document.
 
 Use stable anchors such as `internal/orders`, `OrderRepository`, or a manifest
 name. Avoid line coordinates, commit-pinned links, and lists of every participant
@@ -124,9 +123,8 @@ docs/
 ├── README.md
 ├── architecture.md
 ├── <unit>.md
-├── design/
-│   └── <topic>.md
-└── decision-log.md
+└── design/
+    └── <question>.md
 ```
 
 ### `docs/README.md`: organization policy
@@ -146,61 +144,58 @@ principles, background, and goals at the depth needed to hold its mental model.
 It is deliberately not exhaustive. It describes the architecture the
 repository is built toward when that direction is established. Do not annotate
 it with temporary implementation gaps; track those as work. Do not use it to
-defend the chosen shape against rejected alternatives; that rationale belongs
-to the relevant design topic.
+defend the chosen shape against rejected alternatives. Preserve that rationale
+in `docs/design/` only when it meets the design-decision placement test.
 
 Order the selected material by explanatory dependency. Usually orient the
 reader to purpose and priorities before introducing the concepts and ownership
 needed to understand any boundaries or flows. This is a reading direction, not
 a required section sequence.
 
-### `docs/design/`: one topic in full
+### `docs/design/`: mutable design-decision records
 
-Give each file one design topic: a question that could reasonably have been
-answered another way. State the exact rule, its rationale, rejected
-alternatives, and past history only where that history explains the current
-choice. Include precise procedures, edge cases, canonical forms, and worked
-examples when implementers, reviewers, or evaluators need them.
+Treat each file as a mutable ADR for one explicit question about the current
+design. A file belongs here only when the question could reasonably have been
+answered another way and preserving the rationale will help a future developer
+protect or reconsider the answer. State the question, current answer, rationale,
+and only the alternatives or consequences still needed to understand that
+judgment.
 
-Split by design topic, not by the top-level document that links to it. One
-top-level document may link to several design topics, and one design topic may
-support several architectural units.
+Use exactly one question per file. If a proposed document explains an area,
+feature, component, workflow, or collection of related decisions, it belongs in
+the main body of `docs/` or must be split into independently useful decision
+questions. If the question cannot be stated in one sentence, do not place the
+document in `docs/design/`.
 
-Design documents are not ADRs. When a decision changes, rewrite the topic in
-place so it continues to describe the present rule and rationale.
+Rewrite the file in place when the answer or rationale changes. Do not append a
+decision chronology, superseded rationale, implementation diary, migration
+record, or session narrative. Git already retains file history.
 
-Do not introduce ADRs by default. When a repository already uses them, follow
-its convention, but do not let an ADR replace the design topic that owns the
-current rule or the decision log that owns chronology.
+Procedures, edge cases, canonical forms, and worked examples do not qualify a
+document for `docs/design/`. Include them elsewhere in `docs/` only when they
+materially improve the comprehensive understanding or mental model being built;
+otherwise leave implementation-local detail in code or its existing reference
+home.
 
-### `docs/decision-log.md`: history
-
-Maintain one concise, newest-first table of what was decided and why. Each row
-records the date, the decision and its brief reason, what it superseded when
-relevant, and a link to the document that owns the resulting rule. Linked
-documents are rewritten in place and describe the current snapshot.
-
-Keep implementation details, procedures, edge cases, worked examples, and
-migration progress out of the log. Put current design detail in the linked
-document, implementation-local detail in code or reference documentation, and
-unfinished work in the tracker. The log preserves decision history; it is not a
-second source of current design or implementation truth.
+Do not introduce immutable ADRs or a decision log by default. When a repository
+already requires either, follow that convention without turning
+`docs/design/` into a chronology.
 
 ### Single source of truth
 
 Give every settled claim exactly one canonical home. A top-level document may
-summarize a rule at the depth needed for the mental model and link to `design/`
-for its precise form and rationale. The design document owns that detail and
-does not restate the structural summary.
+summarize a decision at the depth needed for the mental model and link to
+`design/` for the current answer and rationale. The design-decision document
+owns that judgment and does not become a broader explanation of the area.
 
 ## Placement test
 
 Put a passage at the top level when a reader needs it to hold the shape of an
-architectural unit in mind. Put it in `design/` when the reader can understand
-the shape without it but needs it to implement, verify, or judge whether the
-rule should change. Put a concise record of what was decided, why, and when in
-`decision-log.md`, but not how it is implemented. Put an implementation gap or
-migration step in the work tracker.
+architectural unit in mind. Put it in `design/` only when it answers one explicit
+design question and its rationale must remain available for future judgment. A
+broad explanation stays in the main body of `docs/` even when it contains design
+detail. Put an implementation gap, migration step, or work record in the work
+tracker.
 
 Diagrams are optional. Use one when it makes a relationship, ownership model,
 or multi-step flow materially easier to understand than prose. Keep its source
@@ -213,16 +208,16 @@ Therefore:
 
 - treat an update as a consistency-preserving change to the canonical
   documentation set, not as an additive patch;
-- follow an affected subject through architectural summaries, design topics,
-  decision-log links, terminology, and cross-references, then reconcile every
-  place whose meaning, placement, or currentness changed;
+- follow an affected subject through architectural summaries, design-decision
+  records, terminology, and cross-references, then reconcile every place whose
+  meaning, placement, or currentness changed;
 - change a documented claim in the same changeset as the decision that
   invalidates it;
 - rewrite or remove superseded material rather than retaining before/after
   narration;
 - merge duplicate explanations into one canonical location and link to it;
-- preserve useful local detail in code comments or reference docs instead of
-  expanding the top-level mental model;
+- preserve useful local detail in code comments or reference docs when it does
+  not materially improve the comprehensive mental model;
 - keep implementation-gap narration in the tracker rather than canonical
   architecture documents;
 - periodically compare the documents with implementation and accepted
@@ -236,24 +231,21 @@ prove freshness and is not required.
 The documentation set is sufficient when a developer unfamiliar with the
 implementation can:
 
-- identify the documentation layers and place a new passage without consulting
+- identify the documentation purposes and place a new passage without consulting
   an inventory of current files;
 - reach every top-level architectural-unit overview from the architecture entry
   point;
-- verify that each top-level unit document contains one coherent mental model
-  without implementer-level detail or a defense of rejected alternatives;
-- verify that each design document treats one design topic in full: its precise
-  rule, rationale, rejected alternatives, and only history that explains the
-  current choice;
-- verify that the decision log is concise and newest-first, records what was
-  decided and why, and links to current truth without restating its design or
-  implementation details;
+- verify that each top-level unit document contains one coherent, sufficiently
+  comprehensive mental model without becoming a work record;
+- verify that each design document answers exactly one explicit question,
+  records the current answer and rationale, and contains no superseded history;
 - verify that implementation gaps and tentative proposals remain in the work
   tracker and that each settled claim has one canonical home;
 - form a coherent mental model of each documented unit from the elements that
   materially explain its purpose, shape, relationships, and constraints;
-- locate the exact contract and rationale for a design topic;
-- distinguish current design truth, decision history, and implementation work.
+- locate the current answer and rationale for each documented design question;
+- distinguish current design judgment, comprehensive explanation, and
+  implementation work.
 
 More pages, components, and diagrams do not improve the documentation unless
 they close one of these comprehension gaps.
