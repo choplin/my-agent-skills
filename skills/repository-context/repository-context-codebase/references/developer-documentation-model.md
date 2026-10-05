@@ -181,6 +181,23 @@ Do not introduce immutable ADRs or a decision log by default. When a repository
 already requires either, follow that convention without turning
 `docs/design/` into a chronology.
 
+### Existing decision logs: a scannable decision history
+
+When a repository already maintains `decision-log.md`, `decision-logs.md`, or an
+equivalent, treat it as the record portion of an ADR and make the history of
+design decisions scannable. Each entry may contain the date, a stable identifier
+or question, a concise statement of the decision, and a link to the mutable
+design-decision document that owns the full current answer and rationale. Keep
+the statement short enough that the log remains an index rather than a second
+source of design detail.
+
+Design decisions are the only events the log owns. Do not use it for work
+performed, files changed, investigation notes, implementation steps,
+verification output, migration progress, status updates, or session narration.
+Put unfinished and completed execution context in the work tracker, and put
+durable explanations in their canonical developer documentation or
+implementation-local home.
+
 ### Single source of truth
 
 Give every settled claim exactly one canonical home. A top-level document may
@@ -194,6 +211,8 @@ Put a passage at the top level when a reader needs it to hold the shape of an
 architectural unit in mind. Put it in `design/` only when it answers one explicit
 design question and its rationale must remain available for future judgment. A
 broad explanation stays in the main body of `docs/` even when it contains design
+detail. In an existing decision log, record the decision event and, when useful
+for scanning the history, its concise outcome; link to its current owner for
 detail. Put an implementation gap, migration step, or work record in the work
 tracker.
 
@@ -239,6 +258,8 @@ implementation can:
   comprehensive mental model without becoming a work record;
 - verify that each design document answers exactly one explicit question,
   records the current answer and rationale, and contains no superseded history;
+- verify that an existing decision log is a scannable history of decisions and
+  contains no non-decision execution narration;
 - verify that implementation gaps and tentative proposals remain in the work
   tracker and that each settled claim has one canonical home;
 - form a coherent mental model of each documented unit from the elements that

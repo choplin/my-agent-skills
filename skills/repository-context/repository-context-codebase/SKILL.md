@@ -52,8 +52,8 @@ one the repository has already established.
 ## Inspect before authoring
 
 Read repository instructions and inventory the existing README, developer docs,
-architecture documents, design-decision records, ADRs, manifests, module
-boundaries, generated-code markers, entry points, configuration, and
+architecture documents, design-decision records, ADRs, decision logs, manifests,
+module boundaries, generated-code markers, entry points, configuration, and
 representative tests. Load an
 installed `lang-reference-<language>` skill only when a material architectural
 claim depends on language semantics or language-specific repository conventions.
