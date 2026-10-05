@@ -29,15 +29,40 @@ If the source image is not already on the canvas, ask the user to drag it into p
 
 Reject a source with preventable secrets, personal data, notifications, or a wrong product state. Return it for re-capture instead of covering the defect with another node.
 
+## Load Pen design guidance
+
+Once per agent session, before the first Pen design task, call Pencil MCP's
+`read_skill` without a path and read its design principles and reference index
+in full. Reuse that guidance across later turns in the same session; do not
+reload it on every turn. Read it again only in a new agent session or when
+Pencil reports that the guidance changed.
+
+Before planning annotation layers, use `read_skill` to load every
+design-oriented guide from that index that materially applies to the final
+composition. For example, use the slides guide for presentation-like callouts,
+comparisons, or process framing and the table guide for tabular comparison.
+Use a surface-specific guide when the annotation itself must follow that
+surface's visual language. Do not load unrelated guides merely because they
+exist.
+
+Treat the applicable Pen guidance as required design constraints. Apply its
+principles for clarity, hierarchy, readability, spacing, alignment, contrast,
+content density, color, and visual purpose to the edit brief, annotation
+layers, and final review. When source fidelity or an explicit user constraint
+conflicts with a Pen default, preserve the higher-priority constraint and adapt
+the Pen principle rather than silently ignoring it.
+
+Operational references such as `pen-schema.md`, `execute.md`, and `generate.md`
+remain mandatory when the corresponding Pencil capability requires them, but
+reading those procedural references does not satisfy this design-guidance step.
+
 ## Inspect before editing
 
-Pencil MCP can operate only the document currently open in the pen.dev desktop app. After the user's readiness confirmation, call `get_editor_state` with `include_schema: true` before any other Pencil tool. Verify that its returned file path identifies the expected target `.pen` file. If no editor is available or another file is active, do not issue any further Pencil read or mutation; ask the user to open and activate the expected file, then retry `get_editor_state`.
+Pencil MCP can operate only the document currently open in the pen.dev desktop app. After the user's readiness confirmation, call `get_app_state` before any design read or mutation. Verify that its returned file path identifies the expected target `.pen` file. If no editor is available or another file is active, do not issue any further Pencil read or mutation; ask the user to open and activate the expected file, then retry `get_app_state`.
 
 Repeat the desktop-app, active-document, and returned-path checks after resuming in a new session and after every pause in which the user may have switched documents. Keep the verified file path and selection as the editing context. Never infer the target from the current selection, a similar filename, or the previously stored path alone.
 
-List the available design guidance with `get_guidelines` and load the most relevant compatible guide before using `batch_design`.
-
-Use `batch_get` to identify the imported source and any existing annotation frame. Use `snapshot_layout` with a bounded depth to inspect placement and find safe canvas space. Do not assume node properties or construct `batch_design` operations from memory; follow the schema returned by `get_editor_state`.
+When the brief does not define a brand or style direction, list and load a suitable archetype with `get_style` as directed by the MCP-provided skill. Use `execute` with focused `Get` calls to identify the imported source and any existing annotation frame, inspect resolved bounds, and find safe canvas space with `FindEmptySpace`. Do not assume node properties or construct mutations from memory; follow the freshly loaded schema and execution instructions.
 
 ## Build editable annotation layers
 
@@ -49,13 +74,13 @@ Create or reuse one frame at the planned output dimensions and use stable names:
 
 Keep the source node aspect-correct and unchanged. Lock it only when the current schema explicitly supports locking; do not invent a lock property. Otherwise avoid targeting it in later mutations. Place annotations above it as separate nodes. Use layout containers for labels and comparison panels, and explicit coordinates for arrows, highlights, and other overlays tied to source pixels.
 
-When creating a new root frame, use `FindEmptySpace` to place it safely, set `clip: true`, and keep `placeholder: true` while constructing it. Apply small, reviewable `batch_design` operations and preserve the returned node IDs. Remove the placeholder state after the frame is complete. Do not use Pencil image-generation operations, reconstructed UI, object removal, or synthetic content for product evidence.
+When creating a new root frame, use `FindEmptySpace` to place it safely, set `clip: true`, and keep `placeholder: true` while constructing it. Apply small, reviewable `execute` calls, give every created node a human-readable `name`, and preserve the returned node IDs. Remove the placeholder state as soon as the frame is complete. Do not use Pencil image-generation operations, reconstructed UI, object removal, or synthetic content for product evidence.
 
 After a complete annotation pass:
 
-1. run `snapshot_layout` with `problemsOnly: true` on the final frame;
+1. use `execute` with `Get` visitors and resolved bounds to check the final frame for structural problems;
 2. fix clipping, overlap, or sizing problems;
-3. call `get_screenshot` on the smallest meaningful final frame for visual verification.
+3. render the smallest meaningful final frame with `TakeScreenshot` for visual verification.
 
 ## Hand off to the human editor
 
@@ -65,7 +90,7 @@ Keep the file path and final frame node ID as the resume handle. Do not infer co
 
 ## Recover, verify, and export
 
-After the user reports completion, ask them to leave the exact `.pen` file active in the pen.dev desktop app. Repeat `get_editor_state` and verify the returned path before resolving the final frame by stored node ID. Refresh the editor schema when needed, inspect the frame's nodes with `batch_get`, check structural problems with `snapshot_layout`, and render it with `get_screenshot`.
+After the user reports completion, ask them to leave the exact `.pen` file active in the pen.dev desktop app. Repeat `get_app_state` and verify the returned path before resolving the final frame by stored node ID. Reapply the Pen design guidance already loaded for the session, inspect the frame with focused `Get` calls, check structural problems from resolved bounds, and render it with `TakeScreenshot`.
 
 Confirm:
 
@@ -76,6 +101,6 @@ Confirm:
 - dimensions and visual result match the plan;
 - no private, synthetic, unrequested, or misleading content appears.
 
-Use `export_nodes` with the exact final frame node ID, requested format, scale, and output directory. Inspect the returned image path outside the `.pen` file, return that image to the session, and report the `.pen` path, frame node ID, export path, dimensions, format, and edits verified.
+Use `Export` through `execute` with the exact final frame node ID, requested format, scale, and output directory. Inspect the returned image path outside the `.pen` file, return that image to the session, and report the `.pen` path, frame node ID, export path, dimensions, format, and edits verified.
 
 If verification fails, make only the requested structured correction or give the user a concise follow-up brief, then repeat the handoff.
