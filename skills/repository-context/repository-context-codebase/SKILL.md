@@ -1,11 +1,12 @@
 ---
 name: repository-context-codebase
 description: >-
-  Establishes, refreshes, or reviews repository-owned developer documentation:
-  comprehensive mental models in docs and mutable, one-question design-decision
-  records in docs/design. Use for any repository work when repository-local
-  instructions do not already define developer-documentation placement, and
-  whenever documentation architecture or design-document placement is at issue.
+  Establishes, refreshes, or reviews repository-owned developer documentation,
+  including architecture docs and mutable design-decision records. Use whenever
+  a request creates, changes, reviews, organizes, or discusses files under the
+  repository's docs/ directory; when developer-documentation architecture or
+  placement is at issue; or when repository-local instructions do not define
+  where durable developer context belongs.
 ---
 
 # Maintain codebase developer documentation
