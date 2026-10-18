@@ -26,7 +26,10 @@ repository's group-prefix convention.
 
 ## When Skills Activate
 
-- **dig**: When intent is unclear, the user wants to broaden their thinking, or `/discuss-toolkit-dig` is called
+- **dig**: When the user explicitly wants interactive exploration, when a
+  material unresolved question requires the user's agreement, or
+  `/discuss-toolkit-dig` is called. It always starts or continues a real
+  conversation; it is not a method for AI-only deliberation.
 - **discuss-toolkit-grill-me**: When the user has a candidate direction and asks to challenge assumptions, poke holes, or be grilled, or `/discuss-toolkit-grill-me` is called
 - **one-point**: `/discuss-toolkit-one-point`, "一つずつ", "一気に出さないで" — or the AI is about to raise two or more discussion points
 

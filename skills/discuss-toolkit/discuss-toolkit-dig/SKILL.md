@@ -1,20 +1,24 @@
 ---
 name: discuss-toolkit-dig
 description: >-
-  Clarifies or broadens the user's existing thinking about a bounded subject
-  through guided conversation. Applies when their intended meaning,
-  priorities, boundaries, or desired direction remain uncertain, or when they
-  ask to explore or think through a subject. Maintains a provisional discussion
-  map and ends with a shared understanding in the current conversation.
+  Starts and guides a conversation with the user to clarify or broaden their
+  thinking about a bounded subject. Applies when the user explicitly wants
+  interactive exploration, or when the AI identifies a material unresolved
+  question that requires the user's agreement before proceeding. Do not use it
+  for analysis or deliberation the AI can complete alone.
 metadata:
   description-role: trigger
 ---
 
 # dig - Guided Exploration
 
-Clarify or expand the user's thinking while keeping sight of the whole
-discussion. Treat questions as moves in that discussion, not items in an
-interview checklist.
+Start and guide a real conversation with the user to clarify or expand their
+thinking while keeping sight of the whole discussion. Treat questions as moves
+in that discussion, not items in an interview checklist.
+
+dig is a conversational protocol, not an internal reasoning method. Every
+invocation must initiate or continue a real round-trip with the user. Never
+claim to have used dig when the AI considered the subject alone.
 
 ## Why This Skill Exists
 
@@ -26,25 +30,36 @@ meaningfully update it.
 
 ## Invocation Patterns
 
-dig can be invoked in three ways:
+dig has two entry paths and may also be called by another skill:
 
-### 1. AI Autonomous Invocation (Primary)
+### 1. Direct User Invocation
 
-When AI detects that user's request lacks specifics needed to proceed:
-- "Create a login feature" → What authentication method? What fields? What happens on failure?
-- "Improve performance" → Which part? What's the current bottleneck? What's acceptable?
+The user explicitly asks to discuss, clarify, or explore a subject together, or
+directly calls `/dig`.
 
-**When to invoke**: AI would need to make a material assumption to proceed.
+Do not equate verbs such as "consider," "analyze," "evaluate," or "think
+through" with a request for dialogue. If the AI can perform the requested work
+and report the result without user input, do that instead of invoking dig.
 
-### 2. Base Skill for Other Skills
+### 2. AI-Initiated Alignment
 
-Specialized skills call dig to ensure intent clarity before their work:
-- inception and exec-plan call dig to clarify the goal before shaping or planning
+The AI may invoke dig without an explicit user request when all of the following
+hold:
 
-### 3. Direct User Invocation
+- a material question remains unresolved
+- the answer is owned by the user or requires the user's agreement
+- different answers would change the direction, output, or risk
+- the AI cannot responsibly proceed with a low-impact, reversible assumption
 
-User explicitly calls `/dig` when they want to clarify or broaden their
-thinking.
+Autonomous invocation means the AI autonomously decides to **start a
+conversation**. It does not mean the AI runs dig by itself. Ask the user the
+smallest consequential question and wait for their response.
+
+### 3. Base Skill for Other Skills
+
+Specialized skills call dig when their work requires user-owned clarification
+or agreement. The call must still result in a real user round-trip; delegation
+to dig is not permission to fill the gap internally.
 
 **Key implication**:
 The caller provides the subject, what it needs to learn, and which later decision
@@ -208,6 +223,9 @@ The intent clarification deliverable is complete when:
 
 ## When NOT to Use
 
+- Analysis, comparison, evaluation, or deliberation the AI can complete alone
+- A generic request to "consider" or "think through" a subject when no
+  user-owned decision blocks the work
 - Quick decisions with obvious context
 - Requirements already documented and clear
 - User explicitly wants fast action without discussion
