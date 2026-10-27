@@ -118,17 +118,36 @@ the decision depends on:
   them; and
 - unresolved decisions, unsupported assumptions, risks, or blockers, if any.
 
-These are content requirements, not required headings or a fixed order. Build
-from purpose and externally meaningful behavior into architecture, module
-responsibilities, and only then implementation scope. A non-trivial brief needs
-grouped sections; do not flatten it into one list. When understanding depends on
-three or more components, stages, owners, or states, include a small diagram of
-their runtime relationship. Use meaningful domain and responsibility names;
-never make the user learn artificial decision IDs merely to follow the brief.
-Do not replace the account with an implementation-task, file, symbol, check,
-label, or lifecycle inventory. Mention repository locations only when they
-clarify scope, and mention workflow state or lease status only when it prevents
-the proposed action.
+These are content requirements, not an outline. Before drafting a non-trivial
+brief, synthesize the proposal into one central design claim in domain language:
+what core concept or runtime path changes, from what, to what, and why. Lead with
+that claim, then use one representative scenario to trace the current behavior
+and the proposed behavior. If the change cannot yet be explained as one
+coherent through-line, its design is not ready for start approval; return to
+grooming instead of compensating with a more exhaustive inventory.
+
+Organize the remaining detail around that through-line. Explain the core model
+first, then the responsibilities and runtime relationships that realize it,
+then the scope boundary and completion evidence. Treat Acceptance items,
+constraints, stable identifiers, validation rules, and similar requirements as
+supporting details: attach each to the behavior, responsibility, boundary, or
+evidence it governs instead of promoting every recorded item to an equal-weight
+bullet. The reader should always be able to tell what the main design change is,
+why each detail exists, and where it participates in the representative flow.
+
+Build from purpose and externally meaningful behavior into architecture,
+module responsibilities, and only then implementation scope. Use prose for the
+central claim and scenario; use a compact diagram, table, or grouped list when
+relationships are clearer visually. A non-trivial brief needs grouped sections;
+if a draft accumulates a long list of peer bullets, stop and regroup them by
+role in the design rather than presenting the inventory. When understanding
+depends on three or more components, stages, owners, or states, include a small
+diagram of their runtime relationship. Use meaningful domain and responsibility
+names; never make the user learn artificial decision IDs merely to follow the
+brief. Do not replace the account with an implementation-task, file, symbol,
+check, label, or lifecycle inventory. Mention repository locations only when
+they clarify scope, and mention workflow state or lease status only when it
+prevents the proposed action.
 
 For a non-trivial grooming proposal, visibly separate the following decision
 dimensions even when different headings better fit the Issue:
