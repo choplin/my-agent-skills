@@ -2,8 +2,9 @@
 name: octa-start
 description: >-
   Runs the execution phase for one selected octa Issue in the current Git
-  repository: confirms and claims the work, prepares or recovers its workspace,
-  reconstructs prior progress, and carries it through review and completion.
+  repository: establishes the implementation design with the user, claims the
+  work, prepares or recovers its workspace, reconstructs prior progress, and
+  carries it through generated review and completion.
 metadata:
   description-role: documentation
 ---
@@ -72,10 +73,13 @@ selection first.
 
 ### 2. Confirm the selected Issue
 
-Read `octa issue show <number> --json`. Before changing state, lock, workspace,
-or files, apply `octa-base`'s Issue decision brief so the user can judge whether
-to start the recorded work. Do not turn this confirmation into a newly invented
-implementation plan.
+Read `octa issue show <number> --json`. For a repository change, inspect the
+current code, tests, documentation, and completed inputs read-only before asking
+to start. Before changing state, lock, workspace, or files, apply `octa-base`'s
+Issue decision brief so the user can understand the problem from first
+principles, judge the proposed module responsibilities and runtime flow, and
+decide whether that design should govern implementation. The brief is an
+implementation-boundary agreement, not a file-by-file task plan.
 
 For a Backlog selection, apply the `octa-base` self-completeness gate. Groom it
 in place before execution or route to `octa-groom`, using the same Issue
@@ -102,6 +106,13 @@ If acquisition races and fails, re-read the Issue and report that it is now
 leased. On a new start, move the Issue to In Progress with
 `octa issue start <number> --lease "$LEASE"`. A resume already in that state
 needs no transition.
+
+After a new start, record the approved problem framing, outcome, major
+responsibilities, runtime flow, and scope boundary in a proportional Issue
+comment. This is the durable design checkpoint used to detect later divergence
+and to inform the completion review; do not copy routine explanation or the
+lease ID into it. On resume, reuse the newest approved design checkpoint and
+later approved changes rather than posting a duplicate.
 
 Never put the lease ID in an Issue comment, worktree association metadata,
 repository file, commit, or user-facing report.
@@ -165,9 +176,17 @@ scratch or contradict recorded decisions.
 
 ### 6. Execute
 
-Preserve the Issue's What and Acceptance; decide implementation details without
-rewriting requirements. Keep durable checkpoints as Issue comments when the run
-crosses meaningful boundaries or must pause.
+Preserve the Issue's What, Acceptance, constraints, and approved design
+boundary; decide local implementation details without rewriting requirements.
+If repository evidence discovered during implementation requires a material
+change to the approved module responsibilities, public interface, persisted
+state, security or ownership boundary, or main runtime flow, stop before making
+that change. Present the updated mental model, reason, consequences, and revised
+completion evidence, then continue only after explicit approval and record the
+decision on the Issue. Naming, local function structure, and other choices that
+leave the approved model intact do not need another gate. Keep durable
+checkpoints as Issue comments when the run crosses meaningful boundaries or
+must pause.
 
 **Starting.** The Issue is the work unit, so the destination follows from what
 it asks for. Do not run a mode questionnaire:
@@ -200,9 +219,9 @@ For an `impl` change, implement and verify without committing, pass the selected
 Issue's full record, retained lease, and prepared workspace into the execution
 flow, then read and apply `octa-base`'s
 `references/procedures/implementation-completion.md` from pre-commit review through its
-closing outcome. That procedure owns the review brief,
-status transitions, feedback cycle, commit handoff, integration, completion
-comment, lease release, and cleanup; do not reproduce those branches here.
+closing outcome. That procedure owns the generated review explanation, status
+transitions, feedback cycle, commit handoff, integration, completion comment,
+lease release, and cleanup; do not reproduce those branches here.
 Use the retained lease for every operation the `octa` product skill marks as
 protected. When the procedure returns Done, continue with step 8. Otherwise
 report the exact unresolved gate or explicit commit-only outcome it returned.

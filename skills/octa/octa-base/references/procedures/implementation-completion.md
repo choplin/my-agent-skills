@@ -8,98 +8,89 @@ pass it to every protected Issue mutation.
 ## Pre-commit human review
 
 1. Finish the implementation and run the relevant checks without committing.
-2. Present a concise, self-contained review brief that enables the user to
-   inspect the implementation and then decide whether it satisfies the Issue
-   and is safe to approve. Re-read the Issue and the actual diff before writing
-   it; implementation-time recollection and a prior agent review are not
-   sufficient evidence.
+2. If the user explicitly asked to commit without review, skip to step 8.
+   Otherwise require the external `diff-explainer` skill and verify that it can
+   be loaded before preparing review material. If it is unavailable, stop with
+   the Issue's current lifecycle state unchanged and report that exact
+   prerequisite; do not replace the missing explanation with an ad-hoc reduced
+   brief.
+3. Re-read the complete Issue and comments, the approved start-design
+   checkpoint, the actual diff, relevant surrounding code and documentation,
+   and the verification results. Implementation-time recollection and a prior
+   agent review are not sufficient evidence. Delegate generation to
+   `diff-explainer` with:
 
-   A non-trivial brief must build one traceable model in this order:
+   - **Diff:** the complete uncommitted Issue scope against its target branch;
+   - **Context material:** the Issue record, approved start-design checkpoint,
+     later approved design changes, implementation decisions and reasons,
+     relevant check results, and repository documentation;
+   - **Output path:** a dedicated temporary directory outside the repository,
+     such as `${TMPDIR:-/tmp}/octa-review-<repo>-<number>/index.html`, so the
+     review artifact cannot enter the prospective commit.
 
-   1. **User-facing change** — identify the affected user or consumer and show
-      how they use the capability before and after the change. State the
-      observable difference with a concrete interaction, input/output example,
-      or scenario appropriate to the interface. For a compatibility-preserving
-      internal change, state explicitly that usage and observable behavior do
-      not change, then identify the user-relevant property that improves, such
-      as latency, reliability, or future extensibility. Do not begin with the
-      internal architecture.
-   2. **Decision context** — identify the Issue, the observed prior behavior or
-      limitation, the required outcome, and the acceptance-critical constraints.
-      Add Project or parent context only when it explains the scope.
-   3. **Change model** — express the causal argument as a compact numbered flow:
-      problem or constraint -> design decision -> resulting behavior. Assign a
-      short stable ID to each material decision or invariant. Prefer a table or
-      compact structured list to prose so the reviewer can see which conclusion
-      follows from which premise.
-   4. **Architecture and runtime flow** — draw the relevant components, ownership
-      boundaries, data or control flow, and important state transitions. Put the
-      actual code anchors on the nodes and annotate the edges with the change-
-      model IDs they realize. Use a small, readable text diagram that shows
-      runtime relationships, not a directory tree. A diagram is required when
-      understanding the change depends on the interaction of three or more
-      components, stages, owners, or states.
-   5. **Review matrix** — trace every user-facing scenario, acceptance-critical
-      behavior, and material change-model ID to its implementation anchor,
-      exercising evidence, and the concrete failure mode, trade-off, or question
-      to scrutinize. A code anchor may be a file plus symbol, test name, or narrow
-      line reference. Evidence names the exact behavior and important condition
-      it does not cover. Use a table when several entries share these fields.
-   6. **Decision boundary** — deviations from the Issue, intentionally deferred
-      scope, unverified acceptance-critical behavior, and residual risks. State
-      `None identified` only after accounting for each category; otherwise name
-      the consequence and what evidence is missing.
+   In addition to `diff-explainer`'s own contract, require the generated page to
+   stand alone: the reviewer must not need the Issue, the start brief, or earlier
+   conversation to understand it. It must reconstruct only the background
+   needed for review, then move from purpose and observable before/after
+   behavior through the system-level mental model, module responsibilities and
+   runtime flow, into the consequential implementation. Connect design choices
+   to code anchors and behavioral evidence with meaningful domain names and
+   scenarios, not reviewer-visible artificial IDs. Identify what deserves close
+   inspection, why it can fail, what the tests establish, what they do not
+   establish, deviations from the approved design or Issue, deferred scope, and
+   residual risks. A diagram is required when three or more interacting
+   components, stages, owners, or states are needed to understand the change.
 
-   The same IDs must connect the user-facing scenario, causal argument,
-   architecture diagram, and review matrix. The reviewer should be able to start
-   from how the change is used and what the user observes, follow it through the
-   responsible runtime path to the exact implementation, and then inspect the
-   evidence and remaining risk without reconstructing those relationships from
-   prose. Do not present independent topical summaries, disconnected file
-   references, or a flat list of behavioral claims.
+   A small change may produce a compact page, but it must still explain the
+   purpose, observable change, implementation approach, evidence, and concrete
+   review decision. Do not substitute a passing-suite list, file inventory,
+   benchmark headline, or an agent's conclusion that another review found no
+   issues. A performance result must identify the exercised path, comparison,
+   and measurement limitation.
+4. Inspect the generated artifact against the actual diff before presenting it.
+   Correct and regenerate it when it omits Issue scope, misstates behavior,
+   depends on the start brief, hides an acceptance gap, or gives the reviewer no
+   concrete decision path.
+5. Present a concise review handoff containing:
 
-   A small, low-risk change may collapse this structure into a compact table or
-   a few linked statements when no diagram would add information. Do not use the
-   small-change exception merely because the diff is short; base it on the
-   number of interacting concepts and review decisions.
+   - a link to the generated explanation;
+   - the Issue and exact prospective change being approved;
+   - the small set of deviations, unverified acceptance behavior, residual
+     risks, or human-judgment questions that most affect approval; and
+   - the specific implementation approval requested.
 
-   Do not substitute a list of passing suites, a file inventory, benchmark
-   headline, or an agent's conclusion that a risk review found no findings. A
-   performance result must identify the exercised path, comparison, and relevant
-   measurement limitation. The availability of an independent reviewer is
-   workflow metadata, not a product risk. Use code locations and verification
-   details only to make the review path inspectable; omit pass counts, workspace
-   metadata, lifecycle narration, and routine checks that do not change the
-   decision.
-
-   Finish with the specific implementation approval requested. Approval
-   authorizes the established commit and integration workflow unless the user
-   explicitly limits it.
-3. Move the Issue to In Review with `issue set --as "In Review"` and the lease,
-   then wait for explicit approval before invoking `git-helpers-commit`. Silence is not
-   approval, and requesting implementation earlier is not approval of the
+   Do not paste a second version of the explanation into the conversation. The
+   generated page is the review brief; the handoff orients the reviewer to the
+   decision. Approval authorizes the established commit and integration
+   workflow unless the user explicitly limits it.
+6. Move the Issue to In Review with `issue set --as "In Review"` and the lease,
+   then wait for explicit approval before invoking `git-helpers-commit`. Silence
+   is not approval, and requesting implementation earlier is not approval of the
    resulting change.
-4. Keep the Issue in review while addressing feedback. If feedback materially
+7. Keep the Issue in review while addressing feedback. If feedback materially
    changes the prospective commit, implement the correction, rerun relevant
-   checks, and present the result again without changing status. Return it to
-   working only when the user explicitly sends it back.
-5. Once approved, keep the Issue in review, stage exactly the reviewed Issue
-   scope, and invoke `git-helpers-commit` as a nested operation. After it
-   returns, automatically continue through the established integration path,
-   verify the target branch, post or finish the completion comment, close the
-   Issue to Done with `issue close`, release the lease normally, and apply
-   `worktree-cleanup.md`. Select the integration path from repository
-   conventions and existing Git and forge PR artifacts; do not stop
-   merely to offer it as a next action. Continue until Done or a genuine
-   external, permission, safety, or materially ambiguous integration gate
-   blocks progress, then return that exact outcome to the caller.
-6. Stop after the commit only when the user explicitly limits the request to
+   checks, regenerate and re-check the explanation, and present the updated
+   handoff without changing status. Return it to working only when the user
+   explicitly sends it back.
+8. Once approved, keep the Issue in review; when review was explicitly skipped,
+   keep it In Progress. Stage exactly the Issue scope and invoke
+   `git-helpers-commit` as a nested operation. After it returns, automatically
+   continue through the established integration path, verify the target branch,
+   post or finish the completion comment, close the Issue to Done with
+   `issue close`, release the lease normally, and apply `worktree-cleanup.md`.
+   Select the integration path from repository conventions and existing Git and
+   forge PR artifacts; do not stop merely to offer it as a next action. Continue
+   until Done or a genuine external, permission, safety, or materially ambiguous
+   integration gate blocks progress, then return that exact outcome to the
+   caller.
+9. Stop after the commit only when the user explicitly limits the request to
    **commit only** (for example, "commit only", "do not merge", or "stop after
    committing"). A plain approval or ordinary "commit" request is not that
    limitation, even in a later user turn; it authorizes resuming this workflow
    after `git-helpers-commit`. If explicitly limited, verify the commit, keep
-   the Issue in review, and report that integration and completion remain.
-7. Skip the review gate only when the user explicitly asks to commit this work
+   the Issue In Review after an approved review or In Progress when review was
+   explicitly skipped, and report that integration and completion remain.
+10. Skip the review gate only when the user explicitly asks to commit this work
    without review.
 
 ## Commit and integration evidence
