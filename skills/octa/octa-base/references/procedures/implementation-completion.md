@@ -28,6 +28,10 @@ pass it to every protected Issue mutation.
      such as `${TMPDIR:-/tmp}/octa-review-<repo>-<number>/index.html`, so the
      review artifact cannot enter the prospective commit.
 
+   Retain the exact dedicated directory path in live session context for final
+   cleanup. Do not reconstruct it later from a pattern or record it on the
+   Issue.
+
    In addition to `diff-explainer`'s own contract, require the generated page to
    stand alone: the reviewer must not need the Issue, the start brief, or earlier
    conversation to understand it. It must reconstruct only the background
@@ -77,10 +81,11 @@ pass it to every protected Issue mutation.
    `git-helpers-commit` as a nested operation. After it returns, automatically
    continue through the established integration path, verify the target branch,
    post or finish the completion comment, close the Issue to Done with
-   `issue close`, release the lease normally, and apply `worktree-cleanup.md`.
-   Select the integration path from repository conventions and existing Git and
-   forge PR artifacts; do not stop merely to offer it as a next action. Continue
-   until Done or a genuine external, permission, safety, or materially ambiguous
+   `issue close`, release the lease normally, remove the generated review
+   artifact as specified below, and apply `worktree-cleanup.md`. Select the
+   integration path from repository conventions and existing Git and forge PR
+   artifacts; do not stop merely to offer it as a next action. Continue until
+   Done or a genuine external, permission, safety, or materially ambiguous
    integration gate blocks progress, then return that exact outcome to the
    caller.
 9. Stop after the commit only when the user explicitly limits the request to
@@ -111,6 +116,17 @@ pass it to every protected Issue mutation.
    commit existence alone. Verify forge metadata or target branch history/tree.
 5. Record target branch and evidence in the Issue completion comment. Keep octa
    numbers out of Git artifacts.
+
+## Generated review artifact cleanup
+
+After the Issue reaches Done, delete the generated `diff-explainer` page and
+any companion assets by removing only the exact dedicated temporary directory
+retained when the artifact was created. Before deletion, verify that the path is
+outside the repository and is the dedicated directory for this Issue's review;
+never derive the target from a glob, repository root, or broad temporary
+directory. Do not delete it on a commit-only outcome or any stop before Done,
+because the explanation may still be needed when the workflow resumes. If
+cleanup fails, keep the Issue Done and report the leftover path and failure.
 
 ## Stops before Done and lease release
 
