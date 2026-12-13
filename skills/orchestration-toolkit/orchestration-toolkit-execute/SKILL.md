@@ -31,17 +31,25 @@ a prepared workspace, an implementation-completion procedure, and any protected
 mutation handle. If required execution context is missing, stop before execution
 rather than guessing lifecycle state.
 
+The caller may supply a fully read source Issue and a separate local checkpoint
+Issue. In that mode, use the source Issue for requirements and blockers, use
+only the local Issue for run comments and execution-state transitions, and
+apply the caller's completion procedure to the source Issue. Bind the mutation
+handle to the local Issue. A local read or write failure never falls back to
+mutating the source Issue.
+
 ## Invariants
 
 - One Issue produces one coherent, independently reviewable change on one branch.
-- The tracker owns executable state and the running record; the selected
-  Markdown provider owns durable design and decision rationale; the repository
-  owns implementation reality.
+- The source Issue owns requirements. The checkpoint destination owns execution
+  state and the running record. The selected Markdown provider owns durable
+  design and decision rationale. The repository owns implementation reality.
 - The Issue's acceptance is the target. Reject speculative features, future-only
   flexibility, and abstractions without a present second use.
 - Never silently resolve a one-way-door decision with a plausible default.
 - Keep tracker identifiers and URLs out of branches, commits, repository files,
-  and PR text.
+  and PR text, except for source Issue references required by the supplied
+  completion procedure.
 - Do not rewrite the Issue's requirements. Re-grooming is a separate operation.
 
 ## Decision handling
@@ -80,8 +88,9 @@ If a blocker is open, stop and say so. If the requested outcome spans several
 dependent Issues, this is the wrong skill — stop and report that grooming or
 planning must expose an executable next Issue rather than widening this run.
 
-Move the Issue to In Progress if it is not already. Reuse any supplied
-coordination handle and prepared workspace rather than reacquiring them.
+Move the checkpoint Issue (or the source Issue when no separate destination was
+supplied) to In Progress for a new run. Preserve review state on a continuation.
+Reuse any supplied coordination handle and prepared workspace.
 
 ### 2. Recover the knowledge surface
 
@@ -128,6 +137,9 @@ Use `workflow-adapter-tracker-comment` to post one comment on the Issue before d
 
 This is the running record. Do not also keep a local plan file: the Issue is the
 durable state, and a second copy on disk only goes stale.
+
+On resume, use the latest existing run checkpoint and reconcile it with Git.
+Continue that run without posting a new opening record.
 
 Add `### Decisions` or `### Unresolved questions` only when they contain
 information another session needs. Do not preserve empty headings as ceremony.

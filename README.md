@@ -80,6 +80,7 @@ skills or validation configuration.
 | `design-note` | design-note (write down a problem and the approach taken to it as one durable Markdown note — lighter than a PRD, shallower than a design doc) |
 | `exec-plan` | exec-plan, exec-plan-base (ad-hoc autonomous run with no tracker issue behind it; decision log + parking lot) |
 | `octa` | octa-base, octa-overview, octa-capture-feedback, octa-start, octa-groom, octa-handoff (local tracker lifecycle; feedback capture, finite Projects, self-complete Issues, atomic leases, review/integration gates, and cross-session handoff) |
+| `github` | github-start (start or resume a GitHub Issue with local octa checkpoints and a verified integration gate) |
 | `workflow-adapter` | `markdown/` resolve/find/read/create/update; `tracker/` resolve/list/read/create/update/comment/relate/transition; `worktree/` resolve/list/read/create/remove (provider-neutral contracts) |
 | `workflow-adapter-impl` | `llm-wiki/`, `octa/`, `wtm/`, each split into matching operation-specific implementations |
 | `planning-toolkit` | plan, resolve, mvp, base (turn an established direction into a finite outcome and its delivery graph; resolve blocking research/design and make implementation autonomous-ready; `mvp` is a scope policy, not a phase — the smallest-build-that-teaches standard the cut is judged against) |

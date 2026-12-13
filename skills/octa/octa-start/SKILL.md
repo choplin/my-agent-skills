@@ -31,6 +31,7 @@ query StartCandidates($offset: Int!) {
   ) {
     number
     title
+    body
     state
     stateType
     updatedAt
@@ -50,8 +51,10 @@ records require final empty reads at offsets 100 and 200, while 101 and 201
 stop after the one-record pages at offsets 100 and 200. Merge all pages before
 excluding, ordering, selecting, or reporting any Issue.
 
-Exclude In Review Issues, then present two sections across every Project and
-No Project:
+Exclude local GitHub work journals whose first body line is
+`GitHub Issue: <canonical URL>`. Use `github-start` for these journals, including
+when one is selected explicitly. Exclude In Review Issues, then present two
+sections across every Project and No Project:
 
 1. **In flight** — In Progress Issues first, most recently updated first. These
    are resume candidates.
@@ -73,7 +76,8 @@ selection first.
 
 ### 2. Confirm the selected Issue
 
-Read `octa issue show <number> --json`. For a repository change, inspect the
+Read `octa issue show <number> --json`. If it is a GitHub work journal, use
+`github-start` with the recorded URL. For a repository change, inspect the
 current code, tests, documentation, and completed inputs read-only before asking
 to start. Before changing state, lock, workspace, or files, apply `octa-base`'s
 Issue decision brief so the user can understand the problem from first
