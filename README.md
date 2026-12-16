@@ -88,7 +88,7 @@ skills or validation configuration.
 | `skill-quality` | skill-quality-standard, skill-quality-review, skill-quality-optimize, skill-quality-evaluate, skill-quality-improve, skill-quality-base (qualitative standard + model-judged review by default; quantitative evaluation requires a reproducible mechanical checker and has high setup cost, with low current usage) |
 | `ai-council` | ai-council, ai-council-codex-cli, ai-council-fugu-cli |
 | `discuss-toolkit` | dig (intent fidelity), discuss-toolkit-grill-me (candidate robustness), one-point (discussion pacing) |
-| `git-helpers` | commit, draft-pr, explain-pr, pr-description, rebase-onto-rewritten, squash-merge |
+| `git-helpers` | commit, draft-pr, explain-pr, rebase-onto-rewritten, squash-merge |
 | `document-toolkit` | fact-check, distill, trim (verify a document's claims, rework a whole set: consolidate / refresh / split / retire, or strip content the set no longer needs) |
 | `lang-reference` | go, java, python, rust, scala, sql, typescript |
 | `app-reference` | backend, frontend (application-specific architecture and framework recommendations) |
@@ -175,7 +175,6 @@ skill not vendored in this repo. Within a group, `base` is that group's `*-base`
 - artifact-review → **review-lenses**
 
 **git-helpers**
-- draft-pr → pr-description
 - explain-pr → diff-explainer `(ext; explainer-studio)`
 - squash-merge → commit, **workflow-adapter-worktree-list**, **workflow-adapter-worktree-remove**
 

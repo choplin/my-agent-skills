@@ -58,7 +58,9 @@ Also check for multiple templates in `.github/PULL_REQUEST_TEMPLATE/` directory.
 - Run `gh pr create --draft`
 - Title: use conventional commit format `type(scope): description` (in English)
 - Body: use the PR template if found (step 2), otherwise use default format
-- **For non-trivial PRs** (3+ files with meaningful changes, multiple modules, new abstractions, or non-obvious motivation), delegate body authoring to the `git-helpers-pr-description` skill so the description covers purpose, design, and the design→code mapping. The template/default-format rules above still apply — `git-helpers-pr-description` shapes the *content of each section*.
+- When the change involves design decisions, explain the approach and its reasons, and name the file or module where each part lives. Place this in the template section that fits best, or in an `## Approach` section after the Summary in the default format
+- State what was verified and what was not; never describe planned checks as done
+- If the branch already has a PR, do not create another one. Confirm with the user before overwriting a description that review comments refer to
 
 ### 5. Report Result
 
@@ -75,5 +77,5 @@ This PR <states what the PR does in one sentence>.
 <Explain the background and why the change is needed.>
 
 ## Test Plan
-<How to verify the changes>
+<What was verified and how, and what was not verified>
 ```
