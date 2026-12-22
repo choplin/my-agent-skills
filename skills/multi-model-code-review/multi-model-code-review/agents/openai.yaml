@@ -1,0 +1,3 @@
+interface:
+  display_name: "Multi-Model Code Review"
+  short_description: "Review changes with Claude, Codex and Gemini in parallel"

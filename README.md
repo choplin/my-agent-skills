@@ -74,8 +74,9 @@ skills or validation configuration.
 |-------|--------|
 | `code-review-session` | import-ai, import-pr, import-ci, run-checks, resolve, reply-pr, report, base (the record of one code review: review rounds plus a review.md list of items fed by AI / PR / CI / local checks / direct feedback and worked to resolution) |
 | `quick-code-review` | quick-code-review (one-pass review of a code change for functional, security, performance, and maintainability defects) |
+| `multi-model-code-review` | multi-model-code-review (parallel Claude, Codex and Gemini reviews with verified, deduplicated findings) |
 | `artifact-review` | artifact-review (risk-selected review of a finished artifact through independent Lens passes with explicit coverage and residual risk) |
-| `review-lenses` | review-lenses (shared finding policy, selection index, and individual Lens definitions used by both review procedures) |
+| `review-lenses` | review-lenses (shared finding policy, selection index, and individual Lens definitions for review skills) |
 | `inception` | inception, inception-base, framing, diverge, structure, deepen, converge, finalize (develop an unformed project concept into a durable footing: PRD / decisions / actions) |
 | `design-note` | design-note (write down a problem and the approach taken to it as one durable Markdown note — lighter than a PRD, shallower than a design doc) |
 | `exec-plan` | exec-plan, exec-plan-base (ad-hoc autonomous run with no tracker issue behind it; decision log + parking lot) |
@@ -145,7 +146,7 @@ skill not vendored in this repo. Within a group, `base` is that group's `*-base`
 - `workflow-adapter-worktree-list` / `workflow-adapter-worktree-read` ← octa, git-helpers-squash-merge
 - `quick-code-review` ← code-review-session-import-ai
 - `artifact-review` ← code-review-session-import-ai, orchestration-toolkit-execute
-- `review-lenses` ← quick-code-review, artifact-review
+- `review-lenses` ← quick-code-review, multi-model-code-review, artifact-review
 
 **inception**
 - inception → base, framing/diverge/structure/deepen/converge, finalize, **discuss-toolkit-dig**
@@ -170,6 +171,9 @@ skill not vendored in this repo. Within a group, `base` is that group's `*-base`
 
 **quick-code-review**
 - quick-code-review → **review-lenses**
+
+**multi-model-code-review**
+- multi-model-code-review → **review-lenses**
 
 **artifact-review**
 - artifact-review → **review-lenses**
