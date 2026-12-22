@@ -85,7 +85,7 @@ skills or validation configuration.
 | `workflow-adapter-impl` | `llm-wiki/`, `octa/`, `wtm/`, each split into matching operation-specific implementations |
 | `planning-toolkit` | plan, resolve, mvp, base (turn an established direction into a finite outcome and its delivery graph; resolve blocking research/design and make implementation autonomous-ready; `mvp` is a scope policy, not a phase — the smallest-build-that-teaches standard the cut is judged against) |
 | `orchestration-toolkit` | execute (carry one groomed tracker Issue inline through implementation, risk-based adversarial review, and the integration gate) |
-| `skill-quality` | skill-quality-standard, skill-quality-review, skill-quality-optimize, skill-quality-evaluate, skill-quality-improve, skill-quality-base (qualitative standard + model-judged review by default; quantitative evaluation requires a reproducible mechanical checker and has high setup cost, with low current usage) |
+| `skill-quality` | skill-quality-standard, skill-quality-review (qualitative standard and evidence-based review) |
 | `ai-council` | ai-council, ai-council-codex-cli, ai-council-fugu-cli |
 | `discuss-toolkit` | dig (intent fidelity), discuss-toolkit-grill-me (candidate robustness), one-point (discussion pacing) |
 | `git-helpers` | commit, draft-pr, explain-pr, rebase-onto-rewritten, squash-merge |
@@ -204,9 +204,6 @@ skill not vendored in this repo. Within a group, `base` is that group's `*-base`
 - `workflow-adapter-impl-wtm-<operation>` → wtm-worktree `(ext)`
 
 **skill-quality**
-- skill-quality-optimize → base, skill-quality-evaluate, skill-quality-improve
-- skill-quality-evaluate → base
-- skill-quality-improve → base, skill-quality-standard
 - skill-quality-review → skill-quality-standard
 
 **ai-council**

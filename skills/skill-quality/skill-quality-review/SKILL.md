@@ -114,9 +114,10 @@ For deliverable mode, use a few realistic tasks and fresh context for each. Read
 the resulting artifacts and relevant trace. Use them as examples of how the
 skill shapes behavior, not as proof of universal performance.
 
-If a genuinely reproducible mechanical signal exists and the user wants a
-measurement, `skill-quality-evaluate` is the separate quantitative path. Do not
-turn this qualitative review into that path.
+Group observed failures by root cause. Before proposing a general rule from
+one incident, look for the same cause in other tasks or a requirement that
+applies across cases. A single example can still establish a concrete defect,
+such as a broken reference.
 
 ## Report
 
@@ -140,4 +141,4 @@ Also state:
 Do not force an equal finding count across categories. If the skill is already
 simple and fit for its role, say so rather than inventing improvements.
 
-Applying edits or running an optimization loop requires a separate request.
+Applying edits requires a separate request.
