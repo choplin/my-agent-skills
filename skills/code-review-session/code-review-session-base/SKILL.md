@@ -31,7 +31,7 @@ clear from the `open` items in the record.
 | Add items from CI results | `code-review-session-import-ci` | ingest |
 | Add items from locally-run project checks | `code-review-session-run-checks` | ingest |
 | Drive open items to resolution | `code-review-session-resolve` | resolve |
-| Reply to PR-sourced items on the PR | `code-review-session-reply-pr` | output |
+| Style for PR review replies | `code-review-session-reply-pr` | guidance |
 | Produce a completion summary for downstream | `code-review-session-report` | output |
 
 Direct feedback typed in the session is a fifth source; it needs no ingestion
@@ -56,7 +56,7 @@ directory**): `` `code-review-session-base` skill (`references/<file>`) ``.
 
 ## Where the record lives (`review_dir`)
 
-Every code-review-session operation acts on one `review.md` (and any source ledgers)
+Every record operation acts on one `review.md` (and any source ledgers)
 inside `review_dir`, resolved in this order:
 
 1. **Caller-injected** — a driving workflow passes an explicit `review_dir` so the
@@ -77,8 +77,8 @@ resolution). It is the single source of truth for review state.
 `{review_dir}/sources/{source}.json` (e.g. `sources/ai.json`, `sources/pr.json`,
 `sources/ci.json`, `sources/check.json`). An AI review carries its reviewer,
 target revisions/fingerprints, round mode, item associations, and finding
-metadata. A PR comment carries its own comment id, author, inline location,
-thread, and replied-flag; a CI result carries its run/job/log; a locally-run
+metadata. A PR comment carries its own comment id, author, inline location, and
+thread; a CI result carries its run/job/log; a locally-run
 check carries its command and exit code — none of that belongs in the
 generic item. Each item references its source via a `Source` ref (e.g.
 `ai:round/2`, `pr:comment/123`); the ledger, keyed by that ref, holds the

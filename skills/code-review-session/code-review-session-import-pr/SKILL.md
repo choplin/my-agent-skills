@@ -2,8 +2,7 @@
 name: code-review-session-import-pr
 description: >-
   Imports GitHub PR review comments as open items in a code-review session
-  record, keeping the comment id, author, inline location, thread, and replied
-  flag in a companion PR ledger.
+  record, keeping the comment id, author, inline location and thread in a companion PR ledger.
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(gh *), Bash(git branch *), Bash(git remote *)
 metadata:
   description-role: documentation
@@ -76,7 +75,7 @@ For each new comment:
    { "comments": { "{commentId}": {
        "author": "{login}", "type": "inline|review-body",
        "path": "{path}", "line": {line}, "url": "{url}",
-       "imported": true, "replied": false } } }
+       "imported": true } } }
    ```
 
 Update the `Resolved: X / Y` denominator to the new total.
@@ -86,7 +85,7 @@ Update the `Resolved: X / Y` denominator to the new total.
 ```markdown
 {count} items imported from PR #{number}.
 
-Run `code-review-session-resolve` to work through them, then `code-review-session-reply-pr` to reply.
+Run `code-review-session-resolve` to work through them.
 ```
 
 ## Notes
@@ -94,8 +93,7 @@ Run `code-review-session-resolve` to work through them, then `code-review-sessio
 - Classification/approach is decided in `code-review-session-resolve`, not here — this skill
   only records the raw comment as an `open` item. (An inline comment with a clear ask
   resolves quickly there; a vague review-body gets discussed.)
-- `sources/pr.json` is the single home for PR-specific state (author, location,
-  replied). `review.md` stays generic.
+- `sources/pr.json` is the single home for PR-specific state (author, location, imported flag). `review.md` stays generic.
 
 ## Success Criteria
 

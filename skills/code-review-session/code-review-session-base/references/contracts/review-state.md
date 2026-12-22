@@ -53,13 +53,12 @@ resolves into it. Examples:
   content fingerprints, outcome, item associations, and available
   location/severity/confidence metadata.
 - `sources/pr.json` — per PR comment: comment id, author, inline path/line, thread,
-  `imported` and `replied` flags.
+  and an `imported` flag.
 - `sources/ci.json` — per CI result: run id, job/check name, conclusion, log ref.
 - `sources/check.json` — per locally-run check: command, exit code, output excerpt.
 
 An ingestion skill writes both: the generic item in `review.md` and the source record
-in its ledger. `code-review-session-resolve` reads only `review.md`; source skills
-(`code-review-session-reply-pr`, etc.) read their own ledger.
+in its ledger. `code-review-session-resolve` reads only `review.md`.
 
 ## Legacy value normalization
 

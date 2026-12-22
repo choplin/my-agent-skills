@@ -102,9 +102,6 @@ point beside it. Do **not** change any code yet.
 
 After each item, report briefly and go to the next (or wait for more feedback).
 
-For PR-sourced items, resolution is recorded on the item; replying on the PR is a
-separate step (`code-review-session-reply-pr`).
-
 #### Plan mode
 
 If applying an item needs a plan (Claude Code EnterPlanMode), continue resolving the
@@ -117,8 +114,7 @@ When no `open` items remain — or the user signals done ("LGTM" / "以上"):
 1. Set `## Status` Phase to `done`.
 2. If any items are `postponed`, note that follow-ups remain.
 3. Offer `code-review-session-report` to produce a completion summary for downstream (a
-   driving workflow, a report, or a tracker), and — if there are PR-sourced items —
-   `code-review-session-reply-pr` to reply on the PR.
+   driving workflow, a report, or a tracker).
 
 The user can `/clear` and resume later by re-invoking this skill; `open` items and
 their recorded `Approach`es are read back from `review.md`.
@@ -144,4 +140,4 @@ their recorded `Approach`es are read back from `review.md`.
 - [ ] Ambiguous items go through `discuss-toolkit-dig` before a proposal
 - [ ] Out-of-scope items are `postponed`, not forced
 - [ ] Direct feedback is captured as items and resolved the same way
-- [ ] On conclusion, Phase set to `done`; report/reply offered
+- [ ] On conclusion, Phase set to `done`; report offered

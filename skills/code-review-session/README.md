@@ -25,7 +25,7 @@ and records what comes back.
 | `code-review-session-import-ci` | ingest | Import failing CI checks as items (CI data kept in `sources/ci.json`) |
 | `code-review-session-run-checks` | ingest | Run the project's checks locally and record failures as items (`sources/check.json`) |
 | `code-review-session-resolve` | resolve | Work open items to `resolved` / `skipped` / `postponed` — AI proposes, the user approves or discusses |
-| `code-review-session-reply-pr` | output | Draft and post replies to PR-sourced items |
+| `code-review-session-reply-pr` | guidance | Preferred style for replies to PR review comments |
 | `code-review-session-report` | output | Produce a completion summary (resolved / postponed / skipped) for downstream |
 | `code-review-session-base` | — | Shared record model, item state, source-ledger convention, init guide |
 
@@ -47,7 +47,7 @@ to a commit already pushed.
 - **`postponed`** = a follow-up: acknowledged but needing a larger/design-level change
   beyond this review's scope. `code-review-session-report` surfaces these for downstream.
 - **Source-specific data** (AI review rounds and revisions, comment ids, authors,
-  CI runs, check commands, replied flags) lives in per-source ledgers at
+  CI runs, check commands) lives in per-source ledgers at
   `{review_dir}/sources/{source}.json`, never mixed into items.
 
 ## Where the record lives (`review_dir`)
@@ -66,7 +66,6 @@ code-review-session-import-ai      # seed items from an AI review of the diff
 code-review-session-resolve        # propose → approve/discuss → resolved/skipped/postponed
   ↓ LGTM
 code-review-session-report         # completion summary; postponed items are follow-ups
-  (+ code-review-session-reply-pr to reply on the PR)
 ```
 
 ## Extensibility

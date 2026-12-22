@@ -24,5 +24,5 @@
 - **Resolved**: 0 / 0 <!-- informational; derived from item statuses (resolved+skipped+postponed over total) -->
 
 <!-- review.md is the single source of truth for review state. Source-specific
-     bookkeeping (PR comment ids, CI run refs, replied flags) lives in
+     bookkeeping (PR comment ids, CI run refs) lives in
      sources/{source}.json, not here. -->
