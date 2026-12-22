@@ -86,105 +86,43 @@ Backlog is rough capture and has no self-completeness bar.
 
 ## Issue decision brief
 
-Before asking the user to approve a groomed Issue definition or start a ready
-Issue, present a self-contained decision brief that builds the user's mental
-model from the repository's current behavior through the proposed outcome and
-design. The Issue is an input to this account, not evidence that the user has
-read, understood, or approved its requirements. Do not ask "start this Issue?"
-until the user can judge what will change and how the implementation will be
-structured without reopening the Issue or reconstructing its meaning from
-repository evidence.
+Before asking the user to approve a groomed definition or start a ready Issue,
+present a brief that lets them judge the decision without reopening the Issue.
+The Issue is an input, not evidence that the user has read or approved it.
 
-For a repository change, first perform enough read-only reconnaissance of the
-current code, tests, documentation, and completed inputs to explain the existing
-system accurately. This investigation does not authorize state changes,
-workspace creation, or file edits. Distinguish repository facts and recorded
-decisions from a proposed interpretation. If the evidence contradicts the
-Issue, reveals an obsolete premise, or leaves a material design choice open,
-return to grooming instead of treating the recorded requirements as settled.
+For a repository change, first inspect the current code, tests, documentation,
+and completed inputs read-only. If the evidence contradicts the Issue or leaves
+a material design choice open, return to grooming.
 
-Start with the Issue number and title. Add its Project, Milestone, or parent
-Issue when that context materially explains the scope. Then provide the content
-the decision depends on:
+Start with the Issue number and title. Then lead with the central change in
+domain language: what changes, from what, to what, and why. If the change cannot
+be stated as one coherent claim, the design is not ready for approval; return to
+grooming. Show the change through one concrete before/after scenario, then
+explain the design: the responsibilities of the affected modules, how they
+interact at runtime, and why this approach over the material alternatives.
+Attach constraints and acceptance items to the behavior they govern; a flat
+inventory of files, tasks, or requirements leaves the user to reconstruct the
+design. Use a small diagram when three or more components, owners, or states
+interact.
 
-- the affected user or consumer, the current behavior, and why it matters;
-- a concrete before/after scenario that makes the intended outcome observable;
-- the current system shape and the path through which the problem occurs;
-- the proposed design, including the responsibilities of the affected modules,
-  their data or control flow, and the reasons for consequential boundaries;
-- material alternatives considered and why the proposal prefers one;
-- the scope, completed inputs, constraints, and intentionally unchanged areas;
-- the observable completion conditions and how relevant checks would establish
-  them; and
-- unresolved decisions, unsupported assumptions, risks, or blockers, if any.
+Mention workflow state or lease status only when it prevents the proposed
+action.
 
-These are content requirements, not an outline. Before drafting a non-trivial
-brief, synthesize the proposal into one central design claim in domain language:
-what core concept or runtime path changes, from what, to what, and why. Lead with
-that claim, then use one representative scenario to trace the current behavior
-and the proposed behavior. If the change cannot yet be explained as one
-coherent through-line, its design is not ready for start approval; return to
-grooming instead of compensating with a more exhaustive inventory.
+Make these distinguishable, under whatever headings fit:
 
-Organize the remaining detail around that through-line. Explain the core model
-first, then the responsibilities and runtime relationships that realize it,
-then the scope boundary and completion evidence. Treat Acceptance items,
-constraints, stable identifiers, validation rules, and similar requirements as
-supporting details: attach each to the behavior, responsibility, boundary, or
-evidence it governs instead of promoting every recorded item to an equal-weight
-bullet. The reader should always be able to tell what the main design change is,
-why each detail exists, and where it participates in the representative flow.
+- what is already settled, and what this approval would newly decide;
+- what is in scope, excluded, or intentionally unchanged;
+- how completion will be observed;
+- open decisions, assumptions, risks, and blockers.
 
-Build from purpose and externally meaningful behavior into architecture,
-module responsibilities, and only then implementation scope. Use prose for the
-central claim and scenario; use a compact diagram, table, or grouped list when
-relationships are clearer visually. A non-trivial brief needs grouped sections;
-if a draft accumulates a long list of peer bullets, stop and regroup them by
-role in the design rather than presenting the inventory. When understanding
-depends on three or more components, stages, owners, or states, include a small
-diagram of their runtime relationship. Use meaningful domain and responsibility
-names; never make the user learn artificial decision IDs merely to follow the
-brief. Do not replace the account with an implementation-task, file, symbol,
-check, label, or lifecycle inventory. Mention repository locations only when
-they clarify scope, and mention workflow state or lease status only when it
-prevents the proposed action.
+When grooming, also explain why the current record is not executable and surface
+any proposed Type, split, dependency, or placement. Then ask whether to record
+the definition and move it to Todo. When `octa-start` led here, the same
+confirmation may authorize continuing into execution if both effects are stated.
 
-For a non-trivial grooming proposal, visibly separate the following decision
-dimensions even when different headings better fit the Issue:
-
-- **Why the record must change** — identify the exact mismatch, omission, or
-  obsolete premise that prevents the current Issue from being executable and
-  explain its consequence.
-- **Established footing** — identify completed inputs and recorded decisions,
-  what each one settles, and what it leaves open. Distinguish repository facts
-  and prior decisions from new interpretations proposed during grooming.
-- **Proposed contract** — state the intended observable outcome first, then
-  group the material scope by the behavior or responsibility it establishes.
-  Connect consequential API or implementation constraints to their rationale;
-  do not present symbols and implementation tasks as an undifferentiated list.
-- **Readiness boundary** — connect each acceptance-critical behavior to the
-  observable scenario or evidence that will establish it. Name material
-  constraints, exclusions, unresolved decisions, unsupported assumptions, and
-  blockers. A command list supplements this account but cannot replace it.
-
-The proposal must let the user distinguish what is already settled, what this
-grooming would newly decide, how completion will be recognized, and what remains
-outside the Issue. Also surface a proposed Type, split, dependency, or placement
-when it changes how the Issue will be defined or executed. Ask whether the
-presented definition should be recorded and moved to Todo. When grooming is a
-prerequisite to an Issue the user already selected through `octa-start`, the
-same confirmation may also authorize continuing into execution; state both
-effects explicitly.
-
-For an already groomed Issue selected through `octa-start`, preserve its What,
-Acceptance, and constraints, but do not assume their design implications are
-already understood or approved. Ask for explicit agreement on the problem
-framing, intended outcome, major module responsibilities, important runtime
-flow, and material boundaries before starting. Local organization, naming, and
-other choices that do not change that agreed model remain implementation
-details. Keep a compact brief for a genuinely small change, but always retain
-the purpose, observable change, implementation approach, completion evidence,
-and exact decision being requested.
+When starting, preserve the Issue's What, Acceptance, and constraints, and ask
+for agreement on the design. Local naming and code organization need no
+approval. Scale the brief to the change.
 
 ## Grouping and ordering
 

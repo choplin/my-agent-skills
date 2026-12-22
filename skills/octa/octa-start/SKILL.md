@@ -83,10 +83,7 @@ to start. Before changing state, lock, workspace, or files, apply `octa-base`'s
 Issue decision brief so the user can understand the problem from first
 principles, judge the proposed module responsibilities and runtime flow, and
 decide whether that design should govern implementation. The brief is an
-implementation-boundary agreement, not a file-by-file task plan or a restatement
-of the Issue fields. For a non-trivial change, make the central design change
-and a representative before/after flow apparent before introducing its
-supporting requirements.
+agreement on the implementation boundary.
 
 For a Backlog selection, apply the `octa-base` self-completeness gate. Groom it
 in place before execution or route to `octa-groom`, using the same Issue
