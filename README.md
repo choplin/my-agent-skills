@@ -87,7 +87,7 @@ skills or validation configuration.
 | `planning-toolkit` | plan, resolve, mvp, base (turn an established direction into a finite outcome and its delivery graph; resolve blocking research/design and make implementation autonomous-ready; `mvp` is a scope policy, not a phase — the smallest-build-that-teaches standard the cut is judged against) |
 | `orchestration-toolkit` | execute (carry one groomed tracker Issue inline through implementation, risk-based adversarial review, and the integration gate) |
 | `skill-quality` | skill-quality-standard, skill-quality-review (qualitative standard and evidence-based review) |
-| `ai-council` | ai-council, ai-council-codex-cli, ai-council-fugu-cli |
+| `ai-council` | ai-council, ai-council-adversarial-panel, ai-council-codex-cli |
 | `discuss-toolkit` | dig (intent fidelity), discuss-toolkit-grill-me (candidate robustness), one-point (discussion pacing) |
 | `git-helpers` | commit, draft-pr, explain-pr, rebase-onto-rewritten, squash-merge |
 | `document-toolkit` | fact-check, distill, trim (verify a document's claims, rework a whole set: consolidate / refresh / split / retire, or strip content the set no longer needs) |
@@ -211,8 +211,8 @@ skill not vendored in this repo. Within a group, `base` is that group's `*-base`
 - skill-quality-review → skill-quality-standard
 
 **ai-council**
-- ai-council → ai-council-codex-cli, ai-council-fugu-cli
-- ai-council-fugu-cli → ai-council-codex-cli
+- ai-council → ai-council-codex-cli
+- ai-council-adversarial-panel → ai-council
 
 **repository-context**
 - base → **workflow-adapter-markdown-find**, **workflow-adapter-markdown-read**, **workflow-adapter-markdown-create**, **workflow-adapter-markdown-update**, and the selected Markdown provider's distillation operation when tentative work knowledge is written or closed

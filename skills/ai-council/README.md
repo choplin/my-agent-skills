@@ -8,10 +8,9 @@ spots.
 
 | Skill | Description |
 |-------|-------------|
-| `ai-council` | Poll several model families on one question, blind, and report them side by side |
+| `ai-council` | Poll Claude, Codex, and Gemini on one question, blind, and report them side by side |
 | `adversarial-panel` | Multi-round adversarial mutual review: panelists critique each other and the facilitator adjudicates |
 | `codex-cli` | The calls and constraints that apply when an agent drives Codex as a panelist |
-| `fugu-cli` | What differs when the panelist is Fugu (Sakana AI) via `codex-fugu` |
 
 `ai-council` is the one-shot form: every panelist answers independently and
 never sees another's answer, which is what makes agreement between them mean
@@ -20,54 +19,48 @@ other's answers and attack them across rounds. Reach for it when the question is
 high-stakes enough that a single blind pass would leave the disagreement
 unexamined.
 
-`codex-cli` and `fugu-cli` are applied by the two above when a panelist is
-CLI-backed. They are not invoked on their own.
+`codex-cli` is applied by the two above when Codex is seated. It is not invoked
+on its own.
 
 ## Who sits on the panel
 
-Nothing here fixes a roster. `ai-council` asks which systems to seat before
-consulting any of them, because a list written into a skill file goes stale on a
-rename, an added model family, or a machine where one of them is not installed —
-and the failure is quiet, since the report still reads like a full council.
+`ai-council` seats Claude, Codex, and Gemini by default, one per model family,
+and runs each as its own CLI process so that none has seen the conversation.
+Name a different panel when you want one.
 
-Seat one panelist per **model family**; a second voice from a family already
-seated adds cost, not evidence. The usual candidates are the host model itself
-and whichever CLI-backed models are installed.
+No model is written into the skills. Each CLI runs its default model, so the
+panel follows whatever you have configured, and the report states the model each
+panelist used where the CLI reveals it.
 
 ## Prerequisites
 
-Only needed for the CLI-backed panelists. A council can convene without them, on
-a smaller panel.
+The three CLIs, each signed in with its own account:
 
-**Codex (OpenAI)**
+- `claude` (Claude Code)
+- `codex` (OpenAI Codex CLI)
+- `agy` (Gemini)
 
-```bash
-npm install -g @openai/codex
-codex login          # or: export OPENAI_API_KEY="..."
-```
-
-**Fugu (Sakana AI)** runs through the Codex interface. Install its setup
-separately and verify with `codex-fugu --status`.
-
-**Host command sandbox.** Codex reaches for the macOS SystemConfiguration API,
-which some agent hosts block by default — the call then fails before it reaches
-the network ([sandbox-runtime#30](https://github.com/anthropic-experimental/sandbox-runtime/issues/30)).
-If your host sandboxes commands, `codex` and `codex-fugu` need an exemption. The
+**Host command sandbox.** The panelists need network access, and Codex reaches
+for the macOS SystemConfiguration API, which some agent hosts block by default —
+the call then fails before it reaches the network
+([sandbox-runtime#30](https://github.com/anthropic-experimental/sandbox-runtime/issues/30)).
+If your host sandboxes commands, the panelist calls need an exemption. The
 `codex-cli` skill carries the detail an agent needs at call time.
 
 ## Safety
 
-**The panel reads; it never writes.** Consultations run `codex exec` under
-`-s read-only`, so Codex cannot modify the working tree. (`codex review` takes
-no sandbox flag — it is a review path, not an agent loop.) A panelist that edits
-files has exceeded its mandate, and the skills say so explicitly.
+**The panel reads; it never writes.** Claude is given only read tools, Codex
+runs `codex exec` under `-s read-only`, and Gemini runs in `agy`'s plan mode.
+(`codex review` takes no sandbox flag — it is a review path, not an agent loop.)
+A panelist that edits files has exceeded its mandate, and the skills say so
+explicitly.
 
 **Answers stay attributed.** Each opinion is labeled with the model family and
 vendor that produced it. Two panelists' words are never merged, and the host
 model's answer is never presented as a vendor's.
 
-**Named files leave the machine.** Codex reads the paths it is given and sends
-them, with the prompt, to a third-party service. Before pointing a panelist at
+**Named files leave the machine.** Each CLI reads the paths it is given and
+sends them, with the prompt, to its vendor. Before pointing a panelist at
 anything that may hold credentials, keys, or customer data, confirm with the
 user.
 
