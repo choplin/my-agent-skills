@@ -13,69 +13,48 @@ metadata:
 
 # Draft PR Creation
 
-Push the current branch and create a PR in draft mode.
+Push the current branch and open a pull request in draft mode.
 
-## Language
+1. Stop if the current branch is `main` or `master`. If the branch already has a
+   PR, report it instead of creating another.
+2. Look for a PR template: `pull_request_template.md` in `.github/`, `docs/`, or
+   the repository root, in either case, and any files in
+   `.github/PULL_REQUEST_TEMPLATE/`.
+3. Push with `git push -u origin <branch>` when the remote is not up to date.
+4. Create the PR with `gh pr create --draft` and report its URL.
 
-- PR title and body MUST be written in **English** by default
-- Only use a different language if the user explicitly requests it
+## Title and body
 
-## Process
+Write both in **English** unless the user explicitly asks for another language.
+Use a conventional-commit title: `type(scope): description`.
 
-### 1. Branch Check
+Without a repository template, use this structure:
 
-- Verify the current branch is NOT main/master
-- If on main/master, stop with an error
-
-### 2. PR Template Check (MANDATORY - DO NOT SKIP)
-
-Search for the PR template in this order:
-
-1. `.github/pull_request_template.md`
-2. `.github/PULL_REQUEST_TEMPLATE.md`
-3. `docs/pull_request_template.md`
-4. `pull_request_template.md`
-
-Also check for multiple templates in `.github/PULL_REQUEST_TEMPLATE/` directory.
-
-**If a template is found:**
-- Read its full content
-- You MUST use it as the structure for the PR body
-- Fill in every section of the template — do NOT skip, remove, or reorder any sections
-- If a section is not applicable, write "N/A" instead of omitting it
-- In the first section that describes the PR, begin with a standalone `This PR <what>.` sentence, then explain the background and motivation in a new paragraph
-
-**If no template is found:**
-- Use the default format described in the "Default PR Body Format" section below
-
-### 3. Push
-
-- Run `git push -u origin <branch>`
-- Skip if already pushed and up to date
-
-### 4. Create Draft PR
-
-- Run `gh pr create --draft`
-- Title: use conventional commit format `type(scope): description` (in English)
-- Body: use the PR template if found (step 2), otherwise use default format
-- When the change involves design decisions, explain the approach and its reasons, and name the file or module where each part lives. Place this in the template section that fits best, or in an `## Approach` section after the Summary in the default format
-- State what was verified and what was not; never describe planned checks as done
-- If the branch already has a PR, do not create another one. Confirm with the user before overwriting a description that review comments refer to
-
-### 5. Report Result
-
-- Report the created PR URL
-
-## Default PR Body Format
-
-Use this format only when no PR template exists in the repository:
-
-```
+```markdown
 ## Summary
-This PR <states what the PR does in one sentence>.
 
-<Explain the background and why the change is needed.>
+This PR <what it does, in one sentence>.
 
-## Test Plan
-<What was verified and how, and what was not verified>
+<Background: the problem and why the change is needed.>
+
+## Approach
+
+<How it solves the problem, the key decisions and their reasons, and the file or
+module where each part lives.>
+
+## Review notes
+
+<What the reviewer needs before approving: what was and was not verified, where
+to start or focus, risks, and deferred work.>
 ```
+
+Scale it to the change. Omit Approach when the Summary already explains a small
+change; keep Review notes at least for the verification status. Never describe a
+planned check as done.
+
+With a template, keep every section in its original order and write `N/A` where
+one does not apply. Open the first descriptive section with the `This PR <what>.`
+sentence, and place the approach and review notes in the sections that fit best.
+
+Confirm with the user before overwriting an existing description that review
+comments refer to.
